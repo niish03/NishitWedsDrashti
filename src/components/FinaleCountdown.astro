@@ -29,7 +29,7 @@ const units = [
     <div class="finale-clock" data-clock data-reveal role="timer" aria-live="off">
       {units.map((u) => (
         <div class="finale-unit">
-          <span class="finale-num font-display" data-unit={u.key}>00</span>
+          <span class="finale-num-window" data-unit={u.key}>00</span>
           <span class="finale-label"><T en={u.en} gu={u.gu} enClass="uppercase tracking-[0.18em]" /></span>
         </div>
       ))}
@@ -99,13 +99,13 @@ const units = [
     background: linear-gradient(90deg, transparent, #b5532a, transparent);
   }
   .finale-clock {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(1rem, 5vw, 3rem);
-    width: max-content;
+    width: 520px;
     max-width: 100%;
     margin-inline: auto;
-    padding: 0.9rem clamp(1rem, 4vw, 1.8rem);
+    padding: 1.35rem clamp(1rem, 4vw, 1.8rem);
     border-radius: 1.25rem;
     background: rgba(251, 246, 236, 0.82);
     border: 1px solid #e3c9a0;
@@ -120,16 +120,37 @@ const units = [
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 3.2ch;
+    min-width: 0;
+  }
+  .finale-num-window {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.2ch;
+    height: 1em;
+    font-size: clamp(2.4rem, 11vw, 4.6rem);
+  }
+  .finale-digit-window {
+    position: relative;
+    display: block;
+    width: 1ch;
+    height: 1em;
+    overflow: hidden;
   }
   .finale-num {
-    font-size: clamp(2.4rem, 11vw, 4.6rem);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 1em;
     line-height: 1;
     font-variant-numeric: tabular-nums;
     background: linear-gradient(180deg, #d9874f, #b5532a 60%, #8f3a1a);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    will-change: opacity;
   }
   .finale-label {
     margin-top: 0.4rem;
@@ -145,6 +166,8 @@ const units = [
 </style>
 
 <script>
+  import { gsap, prefersReducedMotion } from '../scripts/scroll';
+
   const sec = document.getElementById('countdown')!;
   const target = new Date(sec.dataset.target!).getTime();
   const nums = Object.fromEntries(
@@ -152,7 +175,69 @@ const units = [
   );
   const pad = (n: number) => String(n).padStart(2, '0');
 
+  function createDigitWindow(parent: HTMLElement, currentChar: string) {
+    const digit = document.createElement('span');
+    digit.className = 'finale-digit-window';
+
+    const current = document.createElement('span');
+    current.className = 'finale-num font-display';
+    current.dataset.numCurrent = '';
+    current.textContent = currentChar;
+    digit.append(current);
+    parent.append(digit);
+    return current;
+  }
+
+  function syncDigitWindows(window: HTMLElement, oldValue: string, length: number) {
+    const oldChars = oldValue.padStart(length, ' ').slice(-length).split('');
+    const existing = [...window.querySelectorAll<HTMLElement>('.finale-digit-window')];
+    const currentChars =
+      existing.length === length
+        ? existing.map((digit) => digit.querySelector<HTMLElement>('[data-num-current]')!.textContent ?? '')
+        : oldChars;
+
+    window.replaceChildren();
+    return currentChars.map((char) => createDigitWindow(window, char));
+  }
+
+  function setNumber(key: string, value: string, animate: boolean) {
+    const window = nums[key];
+    const oldValue = window.dataset.value || window.textContent.trim();
+    if (oldValue === value && window.querySelectorAll('.finale-digit-window').length === value.length) return;
+
+    const oldChars = oldValue.padStart(value.length, ' ').slice(-value.length).split('');
+    const digits = syncDigitWindows(window, oldValue, value.length);
+
+    digits.forEach((current, i) => {
+      const oldChar = oldChars[i];
+      const nextChar = value[i];
+      if (oldChar === nextChar) {
+        current.textContent = nextChar;
+        gsap.set(current, { opacity: 1 });
+        return;
+      }
+
+      if (!animate || prefersReducedMotion) {
+        current.textContent = nextChar;
+        gsap.set(current, { opacity: 1 });
+        return;
+      }
+
+      gsap.killTweensOf(current);
+      gsap.set(current, { opacity: 1 });
+      gsap.timeline({ overwrite: true })
+        .to(current, { opacity: 0, duration: 0.35, ease: 'sine.inOut' })
+        .add(() => {
+          current.textContent = nextChar;
+        })
+        .to(current, { opacity: 1, duration: 0.35, ease: 'sine.inOut' });
+    });
+
+    window.dataset.value = value;
+  }
+
   let timer = 0;
+  let firstTick = true;
   function tick() {
     const diff = target - Date.now();
     if (diff <= 0) {
@@ -162,10 +247,11 @@ const units = [
       return;
     }
     const s = Math.floor(diff / 1000);
-    nums.d.textContent = String(Math.floor(s / 86400));
-    nums.h.textContent = pad(Math.floor((s % 86400) / 3600));
-    nums.m.textContent = pad(Math.floor((s % 3600) / 60));
-    nums.s.textContent = pad(s % 60);
+    setNumber('d', String(Math.floor(s / 86400)), !firstTick);
+    setNumber('h', pad(Math.floor((s % 86400) / 3600)), !firstTick);
+    setNumber('m', pad(Math.floor((s % 3600) / 60)), !firstTick);
+    setNumber('s', pad(s % 60), !firstTick);
+    firstTick = false;
   }
   tick();
   timer = window.setInterval(tick, 1000);

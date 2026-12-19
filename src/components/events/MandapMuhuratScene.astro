@@ -5,6 +5,7 @@ import GaneshMotif from '../svg/GaneshMotif.astro';
 import Toran from '../svg/Toran.astro';
 import BananaLeaf from '../svg/BananaLeaf.astro';
 import { events } from '../../data/wedding';
+import { assetUrl } from '../../utils/base';
 const event = events.find((e) => e.id === 'mandap')!;
 ---
 <section id="ev-mandap" class="ev mandap" aria-label={event.name}>
@@ -16,10 +17,10 @@ const event = events.find((e) => e.id === 'mandap')!;
 
     <div class="layer z-[1]" aria-hidden="true">
       <div class="absolute bottom-0 left-[-6%] h-[78%] w-[26%] md:left-[2%] md:w-[11%]" data-m="pillar-l">
-        <img src="/scenes/sandstone-pillar.webp" alt="" class="pillar-img" loading="lazy" decoding="async" width="443" height="1298" />
+        <img src={assetUrl('/scenes/sandstone-pillar.webp')} alt="" class="pillar-img" loading="lazy" decoding="async" width="443" height="1298" />
       </div>
       <div class="absolute bottom-0 right-[-6%] h-[78%] w-[26%] md:right-[2%] md:w-[11%]" data-m="pillar-r">
-        <img src="/scenes/sandstone-pillar.webp" alt="" class="pillar-img -scale-x-100" loading="lazy" decoding="async" width="443" height="1298" />
+        <img src={assetUrl('/scenes/sandstone-pillar.webp')} alt="" class="pillar-img -scale-x-100" loading="lazy" decoding="async" width="443" height="1298" />
       </div>
       <div class="absolute bottom-[-4%] left-[-12%] w-[34%] origin-bottom md:left-[-3%] md:w-[13%]" data-m="leaf-l">
         <BananaLeaf class="w-full" />

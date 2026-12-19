@@ -1,6 +1,7 @@
 ---
 import T from './T.astro';
 import { couple } from '../data/wedding';
+import { assetUrl } from '../utils/base';
 
 const units = [
   { key: 'd', en: 'Days', gu: 'દિવસ' },
@@ -10,7 +11,7 @@ const units = [
 ];
 ---
 <section id="countdown" class="finale" aria-labelledby="finale-title" data-target={couple.weddingStart}>
-  <img class="finale-bg" src="/scenes/finale-garden.jpg" alt="" loading="lazy" decoding="async" width="768" height="1376" />
+  <img class="finale-bg" src={assetUrl('/scenes/finale-garden.jpg')} alt="" loading="lazy" decoding="async" width="768" height="1376" />
   <div class="finale-wash" aria-hidden="true"></div>
 
   <div class="finale-inner">

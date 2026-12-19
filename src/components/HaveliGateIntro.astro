@@ -1,13 +1,16 @@
 ---
 import T from './T.astro';
 import { couple } from '../data/wedding';
+import { assetUrl } from '../utils/base';
+
+const royalDoorUrl = assetUrl('/scenes/royal-door.webp');
 ---
 <div id="haveli-gate" class="gate" role="dialog" aria-label="Palace entrance — press the bell to open">
   <div class="gate-stage" data-stage>
     <div class="doorway">
       <div class="court-light" data-court-light></div>
       <div class="door door-left" data-door="left">
-        <div class="door-img"></div>
+        <div class="door-img" style={`--door-image: url('${royalDoorUrl}')`}></div>
         <div class="plaque">
           <span class="engraved">
             <T en={couple.groom} gu={couple.groomGuName} enClass="font-royal" class="engraved-text" />
@@ -15,7 +18,7 @@ import { couple } from '../data/wedding';
         </div>
       </div>
       <div class="door door-right" data-door="right">
-        <div class="door-img"></div>
+        <div class="door-img" style={`--door-image: url('${royalDoorUrl}')`}></div>
         <div class="plaque">
           <span class="engraved">
             <T en={couple.bride} gu={couple.brideGuName} enClass="font-royal" class="engraved-text" />
@@ -24,7 +27,7 @@ import { couple } from '../data/wedding';
       </div>
     </div>
 
-    <img src="/scenes/palace-facade.webp" alt="" class="facade" draggable="false" />
+    <img src={assetUrl('/scenes/palace-facade.webp')} alt="" class="facade" draggable="false" />
     <span class="diya-glow diya-l" aria-hidden="true"></span>
     <span class="diya-glow diya-r" aria-hidden="true"></span>
 
@@ -37,7 +40,7 @@ import { couple } from '../data/wedding';
         data-aria-en="Ring the bell to open the palace doors"
         data-aria-gu="મહેલના દરવાજા ખોલવા ઘંટ વગાડો"
       >
-        <img src="/scenes/haveli-bell.webp" alt="" class="bell-img" draggable="false" />
+        <img src={assetUrl('/scenes/haveli-bell.webp')} alt="" class="bell-img" draggable="false" />
       </button>
     </div>
   </div>
@@ -60,7 +63,7 @@ import { couple } from '../data/wedding';
   </div>
 </div>
 
-<audio id="welcome-song" src="/audio/welcome-song.mp3" preload="auto"></audio>
+<audio id="welcome-song" src={assetUrl('/audio/welcome-song.mp3')} preload="auto"></audio>
 
 <button type="button" id="music-toggle" class="music-toggle" aria-pressed="false" aria-label="Play background music" hidden>
   <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
@@ -143,7 +146,7 @@ import { couple } from '../data/wedding';
     top: 0;
     bottom: 0;
     width: 198.4%;
-    background: url('/scenes/royal-door.webp') center / 100% 100% no-repeat;
+    background: var(--door-image) center / 100% 100% no-repeat;
   }
   .door-left .door-img { left: 0; }
   .door-right .door-img { right: 0; }

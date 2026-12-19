@@ -4,6 +4,7 @@ import PatolaBorder from './svg/PatolaBorder.astro';
 import Marigold from './svg/Marigold.astro';
 import T from './T.astro';
 import { couple, families, gallery, loveStory } from '../data/wedding';
+import { assetUrl } from '../utils/base';
 
 const aspect = { tall: 'aspect-[600/860]', mid: 'aspect-[600/700]', short: 'aspect-[600/520]' } as const;
 const groomPhoto = gallery[0];
@@ -11,7 +12,7 @@ const bridePhoto = gallery[1];
 ---
 <section id="couple" class="scene section-light" data-scene aria-labelledby="couple-title">
   <div class="couple-photo" aria-hidden="true" data-speed="0.12">
-    <img src="/scenes/courtyard-light.webp" alt="" loading="lazy" decoding="async" width="768" height="1376" />
+    <img src={assetUrl('/scenes/courtyard-light.webp')} alt="" loading="lazy" decoding="async" width="768" height="1376" />
   </div>
   <div class="layer" aria-hidden="true">
     <div class="absolute left-[6%] top-[8%] w-10 md:w-14" data-speed="-0.5" data-rotate="160"><Marigold class="w-full" /></div>
@@ -26,7 +27,7 @@ const bridePhoto = gallery[1];
     <div class="mt-10 grid grid-cols-2 gap-3 md:gap-10">
       <figure class="text-center" data-reveal>
         <JharokhaArch class="mx-auto aspect-[400/560] w-full max-w-[300px]" color="#B5532A" fill="rgba(243,230,207,0.85)">
-          <img src={groomPhoto.src} alt={couple.groom} class="portrait" loading="lazy" decoding="async" />
+          <img src={assetUrl(groomPhoto.src)} alt={couple.groom} class="portrait" loading="lazy" decoding="async" />
         </JharokhaArch>
         <figcaption class="mt-3">
           <span class="block text-[clamp(1.1rem,4.6vw,1.6rem)] font-bold text-maroon"><T en={`Chi. ${couple.groom}`} gu={couple.groomGu} enClass="font-display" guClass="font-gu-fancy" /></span>
@@ -35,7 +36,7 @@ const bridePhoto = gallery[1];
       </figure>
       <figure class="text-center md:mt-16" data-reveal>
         <JharokhaArch class="mx-auto aspect-[400/560] w-full max-w-[300px]" color="#B5532A" fill="rgba(243,230,207,0.85)">
-          <img src={bridePhoto.src} alt={couple.bride} class="portrait" loading="lazy" decoding="async" />
+          <img src={assetUrl(bridePhoto.src)} alt={couple.bride} class="portrait" loading="lazy" decoding="async" />
         </JharokhaArch>
         <figcaption class="mt-3">
           <span class="block text-[clamp(1.1rem,4.6vw,1.6rem)] font-bold text-maroon"><T en={`Chi. ${couple.bride}`} gu={couple.brideGu} enClass="font-display" guClass="font-gu-fancy" /></span>
@@ -58,7 +59,7 @@ const bridePhoto = gallery[1];
       <ul class="gallery-track" data-gallery-track>
         {gallery.map((g) => (
           <li class:list={['gallery-item', aspect[g.h]]}>
-            <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+            <img src={assetUrl(g.src)} alt={g.alt} loading="lazy" decoding="async" />
           </li>
         ))}
       </ul>

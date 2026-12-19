@@ -9,6 +9,7 @@ import WeddingGroom from '../svg/WeddingGroom.astro';
 import WeddingBride from '../svg/WeddingBride.astro';
 import T from '../T.astro';
 import { events } from '../../data/wedding';
+import { assetUrl } from '../../utils/base';
 const event = events.find((e) => e.id === 'hastmelap')!;
 
 const rand = (seed: number) => {
@@ -81,8 +82,8 @@ const rangoli = Array.from({ length: 16 }, (_, i) => {
         <div class="figure groom" data-x="groom"><WeddingGroom class="h-full w-full" /></div>
         <div class="figure bride" data-x="bride"><WeddingBride class="h-full w-full" /></div>
 
-        <div class="pillar left-0" data-x="pillar"><img src="/scenes/sandstone-pillar.webp" alt="" loading="lazy" decoding="async" width="443" height="1298" /></div>
-        <div class="pillar right-0" data-x="pillar"><img src="/scenes/sandstone-pillar.webp" alt="" class="-scale-x-100" loading="lazy" decoding="async" width="443" height="1298" /></div>
+        <div class="pillar left-0" data-x="pillar"><img src={assetUrl('/scenes/sandstone-pillar.webp')} alt="" loading="lazy" decoding="async" width="443" height="1298" /></div>
+        <div class="pillar right-0" data-x="pillar"><img src={assetUrl('/scenes/sandstone-pillar.webp')} alt="" class="-scale-x-100" loading="lazy" decoding="async" width="443" height="1298" /></div>
 
         <div class="antarpat" data-x="antarpat">
           <span class="antarpat-rod"></span>

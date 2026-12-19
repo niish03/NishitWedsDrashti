@@ -3,6 +3,7 @@ import PatolaBorder from './svg/PatolaBorder.astro';
 import Marigold from './svg/Marigold.astro';
 import T from './T.astro';
 import { invocations, couple, families } from '../data/wedding';
+import { assetUrl } from '../utils/base';
 
 const { groom, bride } = families;
 ---
@@ -32,7 +33,7 @@ const { groom, bride } = families;
 
     <article class="arch" data-arch>
       <div class="arch-plate" data-arch-layer="plate">
-        <img src="/scenes/arch-bg.webp" alt="" class="arch-bg" loading="lazy" decoding="async" width="768" height="1269" />
+        <img src={assetUrl('/scenes/arch-bg.webp')} alt="" class="arch-bg" loading="lazy" decoding="async" width="768" height="1269" />
         <div class="arch-text">
           <p class="arch-shloka gu" lang="sa" data-reveal>
             <span>વક્રતુંડ મહાકાય સૂર્યકોટિ સમપ્રભ ।</span>
@@ -78,14 +79,14 @@ const { groom, bride } = families;
       </div>
 
       <div class="arch-chhatri arch-chhatri-l" data-arch-layer="chhatri-l" aria-hidden="true">
-        <img src="/scenes/chhatri.webp" alt="" loading="lazy" decoding="async" width="700" height="875" />
+        <img src={assetUrl('/scenes/chhatri.webp')} alt="" loading="lazy" decoding="async" width="700" height="875" />
       </div>
       <div class="arch-chhatri arch-chhatri-r" data-arch-layer="chhatri-r" aria-hidden="true">
-        <img src="/scenes/chhatri.webp" alt="" loading="lazy" decoding="async" width="700" height="875" />
+        <img src={assetUrl('/scenes/chhatri.webp')} alt="" loading="lazy" decoding="async" width="700" height="875" />
       </div>
       <div class="arch-bridge" data-arch-layer="bridge" aria-hidden="true">
         <div class="bridge-sea"></div>
-        <img src="/scenes/peacock-bridge-extended.webp" alt="" loading="lazy" decoding="async" width="1000" height="816" />
+        <img src={assetUrl('/scenes/peacock-bridge-extended.webp')} alt="" loading="lazy" decoding="async" width="1000" height="816" />
       </div>
     </article>
   </div>

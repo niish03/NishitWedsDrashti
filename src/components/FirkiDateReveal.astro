@@ -1,11 +1,12 @@
 ---
 import Marigold from './svg/Marigold.astro';
 import T from './T.astro';
+import { assetUrl } from '../utils/base';
 
 const spokes = Array.from({ length: 12 }, (_, i) => ({ a: i * 30, c: ['#B3122E', '#F2B33D', '#0F5257'][i % 3] }));
 const cloudImg = {
-  a: { src: '/scenes/cloud-a.webp', w: 1200, h: 647 },
-  b: { src: '/scenes/cloud-b.webp', w: 1376, h: 485 },
+  a: { src: assetUrl('/scenes/cloud-a.webp'), w: 1200, h: 647 },
+  b: { src: assetUrl('/scenes/cloud-b.webp'), w: 1376, h: 485 },
 } as const;
 // l/w: % of stage width, t: % of stage height. Back clouds sit behind, softer and slower.
 const veil = [
@@ -25,7 +26,7 @@ const burst = Array.from({ length: 14 }, (_, i) => {
 ---
 <section id="date-reveal" class="firki scene" aria-labelledby="firki-title" data-firki>
   <div class="firki-bg" data-firki-bg aria-hidden="true">
-    <img src="/scenes/pol-cloudy.jpg" alt="" decoding="async" width="768" height="1376" />
+    <img src={assetUrl('/scenes/pol-cloudy.jpg')} alt="" decoding="async" width="768" height="1376" />
   </div>
 
   <header class="firki-head" data-firki-head>

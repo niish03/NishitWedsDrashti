@@ -3,6 +3,7 @@ import Diya from './svg/Diya.astro';
 import Marigold from './svg/Marigold.astro';
 import T from './T.astro';
 import { couple } from '../data/wedding';
+import { assetUrl } from '../utils/base';
 ---
 <section id="hero" class="scene hero" aria-labelledby="hero-title" data-hero>
   <div class="layer hero-sky" data-hero-sky aria-hidden="true"></div>
@@ -10,9 +11,9 @@ import { couple } from '../data/wedding';
   <div class="layer hero-scene" data-hero-layer="scene">
     <div class="hero-img" data-hero-img>
       <picture>
-        <source media="(min-aspect-ratio: 1/1)" srcset="/scenes/rajwadi-chowk-desktop-cutout.webp" width="1376" height="768" />
+        <source media="(min-aspect-ratio: 1/1)" srcset={assetUrl('/scenes/rajwadi-chowk-desktop-cutout.webp')} width="1376" height="768" />
         <img
-          src="/scenes/rajwadi-chowk-mobile-cutout.webp"
+          src={assetUrl('/scenes/rajwadi-chowk-mobile-cutout.webp')}
           width="768"
           height="1376"
           alt="A decorated haveli courtyard with a maroon banner reading 'Nishit weds Drashti' and an N-heart-D flower rangoli drawn by the family"

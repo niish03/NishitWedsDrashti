@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+const ribs = Array.from({ length: 12 }, (_, i) => 60 + i * 50);
+---
+<svg class={cls} viewBox="0 0 220 700" aria-hidden="true" focusable="false">
+  <path d="M110 700 C40 560 10 360 40 180 C60 80 90 20 110 0 C130 20 170 80 186 180 C210 360 180 560 110 700 Z" fill="#2E7D32" />
+  <path d="M110 700 C80 560 70 360 90 180 C96 100 104 40 110 0 Z" fill="#1F6B2E" opacity="0.6" />
+  <path d="M110 0 V700" stroke="#A5D46A" stroke-width="5" />
+  {ribs.map((y) => (
+    <g stroke="#4CAF50" stroke-width="1.5" opacity="0.7">
+      <path d={`M110 ${y} Q70 ${y + 10} 30 ${y + 40}`} fill="none" />
+      <path d={`M110 ${y} Q150 ${y + 10} 190 ${y + 40}`} fill="none" />
+    </g>
+  ))}
+</svg>

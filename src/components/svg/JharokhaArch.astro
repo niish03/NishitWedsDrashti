@@ -1,0 +1,33 @@
+---
+interface Props {
+  class?: string;
+  color?: string;
+  fill?: string;
+}
+const { class: cls = '', color = '#D4AF37', fill = 'rgba(56,4,14,0.55)' } = Astro.props;
+const uid = `jh-${Math.random().toString(36).slice(2, 8)}`;
+// Cusped (multifoil) arch, symmetric around x=200
+const cusp = 'M70 520 V250 A26 26 0 0 1 86 196 A26 26 0 0 1 118 150 A26 26 0 0 1 160 114 A26 26 0 0 1 200 96 A26 26 0 0 1 240 114 A26 26 0 0 1 282 150 A26 26 0 0 1 314 196 A26 26 0 0 1 330 250 V520 Z';
+---
+<div class:list={['relative', cls]}>
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id={`${uid}-g`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F6E6B4" />
+        <stop offset="0.4" stop-color={color} />
+        <stop offset="1" stop-color="#8A6A1F" />
+      </linearGradient>
+    </defs>
+    <path d="M30 550 V230 Q30 70 200 24 Q370 70 370 230 V550 Z" fill="none" stroke={`url(#${uid}-g)`} stroke-width="5" />
+    <path d="M44 550 V234 Q44 88 200 40 Q356 88 356 234 V550" fill="none" stroke={`url(#${uid}-g)`} stroke-width="1.5" stroke-dasharray="2 5" />
+    <path d={cusp} fill={fill} stroke={`url(#${uid}-g)`} stroke-width="3" />
+    <path d="M200 10 L210 24 L200 38 L190 24 Z" fill={color} />
+    <circle cx="200" cy="58" r="5" fill={color} />
+    {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+      <circle cx={70 + i * 43.3} cy="538" r="3" fill={color} />
+    ))}
+  </svg>
+  <div class="relative flex h-full w-full flex-col items-center justify-center px-[14%] pb-[6%] pt-[26%]">
+    <slot />
+  </div>
+</div>

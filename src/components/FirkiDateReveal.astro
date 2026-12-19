@@ -1,0 +1,430 @@
+---
+import Marigold from './svg/Marigold.astro';
+import T from './T.astro';
+
+const spokes = Array.from({ length: 12 }, (_, i) => ({ a: i * 30, c: ['#B3122E', '#F2B33D', '#0F5257'][i % 3] }));
+const cloudImg = {
+  a: { src: '/scenes/cloud-a.webp', w: 1200, h: 647 },
+  b: { src: '/scenes/cloud-b.webp', w: 1376, h: 485 },
+} as const;
+// l/w: % of stage width, t: % of stage height. Back clouds sit behind, softer and slower.
+const veil = [
+  { img: 'b', l: -25, t: 0, w: 130, side: 'l', back: true, flip: false, depth: 0.4 },
+  { img: 'b', l: -5, t: 46, w: 130, side: 'r', back: true, flip: true, depth: 0.5 },
+  { img: 'a', l: -28, t: 6, w: 92, side: 'l', back: false, flip: false, depth: 0.8 },
+  { img: 'a', l: 36, t: 10, w: 92, side: 'r', back: false, flip: true, depth: 0.9 },
+  { img: 'a', l: -14, t: 34, w: 86, side: 'l', back: false, flip: false, depth: 1.1 },
+  { img: 'b', l: 18, t: 30, w: 110, side: 'r', back: false, flip: true, depth: 1 },
+  { img: 'b', l: -38, t: 58, w: 118, side: 'l', back: false, flip: false, depth: 1.3 },
+  { img: 'a', l: 34, t: 60, w: 90, side: 'r', back: false, flip: true, depth: 1.2 },
+] as const;
+const burst = Array.from({ length: 14 }, (_, i) => {
+  const a = (i / 14) * Math.PI * 2;
+  return { x: Math.cos(a) * (90 + (i % 3) * 30), y: Math.sin(a) * (60 + (i % 2) * 30), c: ['#E09F3E', '#D9481C', '#F6C35B', '#B3122E'][i % 4] };
+});
+---
+<section id="date-reveal" class="firki scene" aria-labelledby="firki-title" data-firki>
+  <div class="firki-bg" data-firki-bg aria-hidden="true">
+    <img src="/scenes/pol-cloudy.jpg" alt="" decoding="async" width="768" height="1376" />
+  </div>
+
+  <header class="firki-head" data-firki-head>
+    <h2 id="firki-title" class="firki-title text-[clamp(2.1rem,10vw,3.4rem)] font-bold leading-[1.1] text-maroon">
+      <T en="When is the wedding?" gu="ક્યારે છે લગન?" enClass="font-display italic" guClass="font-gu-fancy" />
+    </h2>
+    <p class="firki-sub mt-1 text-[clamp(1rem,4vw,1.2rem)] text-kumkum">
+      <T en="Spin the firki and find out!" gu="ફિરકી ફેરવો અને જાણો!" enClass="font-serif italic text-[1.1em]" />
+    </p>
+  </header>
+
+  <div class="date-card" data-date-card aria-live="polite">
+    <p class="date-eyebrow"><T en="Save the date" gu="॥ શુભ દિન ॥" enClass="tracking-[0.35em] uppercase" /></p>
+    <p class="date-day font-display" data-date-part>26</p>
+    <p class="date-month" data-date-part><T en="January 2027" gu="જાન્યુઆરી 2027" enClass="font-display" guClass="font-gu-fancy" /></p>
+    <p class="date-meta" data-date-part>
+      <T en="Tuesday · Samvat 2083, Posh Vad 5" gu="મંગળવાર · સંવત 2083, પોષ વદ 5" enClass="font-serif italic text-[1.1em]" />
+    </p>
+    <div class="date-burst" aria-hidden="true">
+      {burst.map((p) => (
+        <div class="date-burst-p" data-burst data-tx={p.x} data-ty={p.y}><Marigold class="w-full" color={p.c} /></div>
+      ))}
+    </div>
+  </div>
+
+  <div class="firki-veil" aria-hidden="true">
+    <div class="veil-stage">
+      {veil.map((c, i) => (
+        <div class:list={['veil-cloud', { 'is-back': c.back }]} data-depth={c.depth} style={`left:${c.l}%;top:${c.t}%;width:${c.w}%`}>
+          <div class="veil-move" data-veil={c.side}>
+            <img
+              class:list={['veil-img', { 'is-flip': c.flip, 'is-bank': c.img === 'b' }]}
+              src={cloudImg[c.img].src}
+              width={cloudImg[c.img].w}
+              height={cloudImg[c.img].h}
+              alt=""
+              decoding="async"
+              style={`--dur:${9 + i * 1.7}s;--delay:${-i * 1.3}s`}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <svg class="firki-string" data-string-svg aria-hidden="true">
+    <path data-string d="" fill="none" stroke="#B3122E" stroke-width="1.3" stroke-linecap="round" opacity=".85" />
+  </svg>
+
+  <div class="kite" data-kite aria-hidden="true">
+    <div class="kite-inner" data-kite-inner>
+      <svg viewBox="0 0 100 130" class="w-full">
+        <path d="M50 2 L96 48 L50 102 L4 48 Z" fill="#B3122E" />
+        <path d="M50 2 L96 48 L50 102 Z" fill="#F2B33D" />
+        <path d="M50 2 L68 20 L50 38 L32 20 Z" fill="#0F5257" />
+        <path d="M50 2 V102 M8 44 Q50 20 92 44" fill="none" stroke="#5C0A1B" stroke-width="2" />
+        <path d="M50 100 L40 124 H60 Z" fill="#0F5257" />
+        <circle cx="50" cy="56" r="2.5" fill="#38040E" data-kite-anchor />
+      </svg>
+    </div>
+  </div>
+
+  <div class="firki-dock" data-firki-dock>
+    <button type="button" class="firki-btn" data-firki-btn>
+      <span class="firki-ring" aria-hidden="true"></span>
+      <svg viewBox="0 0 140 120" class="firki-svg" aria-hidden="true">
+        <rect x="2" y="56" width="136" height="8" rx="4" fill="#8A5A2B" />
+        <rect x="0" y="54" width="22" height="12" rx="6" fill="#B3122E" />
+        <rect x="118" y="54" width="22" height="12" rx="6" fill="#B3122E" />
+        <g class="firki-reel" data-reel>
+          <circle cx="70" cy="60" r="46" fill="#F6E6B4" stroke="#8A6A1F" stroke-width="3" />
+          {spokes.map((s) => (
+            <path d={`M70 60 L${70 + 44 * Math.cos(((s.a - 12) * Math.PI) / 180)} ${60 + 44 * Math.sin(((s.a - 12) * Math.PI) / 180)} A44 44 0 0 1 ${70 + 44 * Math.cos(((s.a + 12) * Math.PI) / 180)} ${60 + 44 * Math.sin(((s.a + 12) * Math.PI) / 180)} Z`} fill={s.c} opacity=".9" />
+          ))}
+          <circle cx="70" cy="60" r="27" fill="#F7A1B5" />
+          <circle cx="70" cy="60" r="27" fill="none" stroke="#E0306B" stroke-width="1" stroke-dasharray="1 2.5" />
+          <circle cx="70" cy="60" r="10" fill="#8A5A2B" />
+        </g>
+        <circle cx="70" cy="14" r="2" fill="#B3122E" data-firki-anchor />
+      </svg>
+      <span class="sr-only" data-firki-label><T en="Tap the firki to release the kite and reveal the wedding date" gu="ફિરકી દબાવો, પતંગને ઢીલ આપો અને લગ્નની તારીખ જુઓ" /></span>
+    </button>
+    <p class="firki-hint" data-firki-hint>
+      <span class="hint-before">
+        <T en="Tap the firki —" gu="ફિરકી પર ટેપ કરો —" enClass="font-serif italic" class="block text-[0.85em] opacity-85" />
+        <T en="Dheel chhodo!" gu="ઢીલ છોડો!" enClass="font-display" class="block font-bold" />
+      </span>
+      <span class="hint-after">
+        <T en="Kai po che!" gu="કાઇ પો છે!" enClass="font-display" class="block font-bold" />
+      </span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .firki {
+    min-height: max(100svh, 640px);
+    background: #f5efe6;
+    color: #38040e;
+  }
+  .firki-bg {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 78%, transparent 100%);
+  }
+  .firki-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .firki-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(245, 239, 230, 0.55), rgba(245, 239, 230, 0.1) 45%, rgba(250, 244, 232, 0.35));
+  }
+  .firki-head {
+    position: relative;
+    z-index: 6;
+    padding: clamp(3rem, 9svh, 5rem) 1.25rem 0;
+    text-align: center;
+  }
+  .date-card {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 30%;
+    z-index: 7;
+    width: min(86vw, 380px);
+    margin-inline: auto;
+    padding: 1.1rem 1rem 1.2rem;
+    border-radius: 1.5rem;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 30%, rgba(255, 252, 245, 0.96), rgba(250, 240, 222, 0.92));
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    box-shadow: 0 0 0 5px rgba(255, 252, 245, 0.6), 0 24px 50px -24px rgba(92, 10, 27, 0.55);
+  }
+  .date-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #0f5257;
+  }
+  .date-day {
+    font-size: clamp(4.5rem, 24vw, 7rem);
+    font-weight: 700;
+    line-height: 1;
+    color: #b3122e;
+    text-shadow: 0 4px 0 rgba(212, 175, 55, 0.35);
+  }
+  .date-month {
+    font-size: clamp(1.4rem, 6.4vw, 2rem);
+    color: #5c0a1b;
+    line-height: 1.2;
+  }
+  .date-meta {
+    margin-top: 0.35rem;
+    font-size: clamp(0.85rem, 3.6vw, 1rem);
+    color: rgba(56, 4, 14, 0.75);
+  }
+  .date-burst {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    pointer-events: none;
+  }
+  .date-burst-p {
+    position: absolute;
+    left: -9px;
+    top: -9px;
+    width: 18px;
+    opacity: 0;
+  }
+  :global(html.js) .firki:not(.is-revealed) .date-card {
+    visibility: hidden;
+  }
+  .firki-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .veil-stage {
+    position: absolute;
+    left: 50%;
+    top: 21%;
+    width: min(100%, 720px);
+    height: 52%;
+    transform: translateX(-50%);
+  }
+  .veil-cloud {
+    position: absolute;
+    will-change: transform;
+  }
+  .veil-cloud.is-back {
+    z-index: -1;
+    opacity: 0.88;
+    filter: blur(1.5px) saturate(0.85);
+  }
+  .veil-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: veil-drift var(--dur) ease-in-out var(--delay) infinite alternate;
+    filter: drop-shadow(0 12px 18px rgba(80, 60, 50, 0.16));
+  }
+  .is-back .veil-img {
+    filter: none;
+  }
+  .veil-img.is-flip {
+    scale: -1 1;
+  }
+  /* cloud-b is cropped at both sides in the source art */
+  .veil-img.is-bank {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  }
+  .firki-title,
+  .firki-sub {
+    text-shadow: 0 0 18px rgba(255, 250, 240, 0.95), 0 0 4px rgba(255, 250, 240, 0.9);
+  }
+  .firki-string {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .kite {
+    position: absolute;
+    left: 58%;
+    top: 58%;
+    z-index: 5;
+    width: clamp(54px, 15vw, 90px);
+    pointer-events: none;
+  }
+  .kite-inner {
+    animation: kite-tug 2.2s ease-in-out infinite;
+    transform-origin: 50% 45%;
+  }
+  .firki-dock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: max(7%, 48px);
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .firki-btn {
+    position: relative;
+    width: clamp(110px, 32vw, 150px);
+    border-radius: 999px;
+    cursor: pointer;
+    filter: drop-shadow(0 12px 18px rgba(56, 4, 14, 0.35));
+  }
+  .firki-btn:focus-visible {
+    outline: 2px dashed #b3122e;
+    outline-offset: 8px;
+  }
+  .firki-btn[disabled] {
+    cursor: default;
+  }
+  /* GSAP rotates the reel around the spindle via svgOrigin (70 60 in the 140x120 viewBox) */
+  .firki-reel {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+  .firki-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 86%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(179, 18, 46, 0.55);
+    animation: ring 1.8s ease-out infinite;
+  }
+  .firki.is-revealed .firki-ring,
+  .firki.is-revealed .hint-before,
+  .firki:not(.is-revealed) .hint-after {
+    display: none;
+  }
+  .firki-hint {
+    padding: 0.5rem 0.9rem;
+    border-radius: 1rem;
+    color: #f6e6b4;
+    font-size: clamp(0.95rem, 4vw, 1.15rem);
+    line-height: 1.3;
+    background: rgba(56, 4, 14, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    box-shadow: 0 10px 24px -12px rgba(56, 4, 14, 0.8);
+  }
+  @keyframes veil-drift {
+    from { transform: translate3d(-4%, 0, 0); }
+    to { transform: translate3d(4%, -2%, 0); }
+  }
+  @keyframes kite-tug {
+    0%, 100% { transform: rotate(-7deg) translateY(0); }
+    50% { transform: rotate(6deg) translateY(-6px); }
+  }
+  @keyframes ring {
+    0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.9; }
+    100% { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .veil-img,
+    .kite-inner,
+    .firki-ring {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, prefersReducedMotion } from '../scripts/scroll';
+  const sec = document.querySelector<HTMLElement>('[data-firki]')!;
+  const btn = sec.querySelector<HTMLButtonElement>('[data-firki-btn]')!;
+  const reel = sec.querySelector<SVGGElement>('[data-reel]')!;
+  const kite = sec.querySelector<HTMLElement>('[data-kite]')!;
+  const card = sec.querySelector<HTMLElement>('[data-date-card]')!;
+  const stringSvg = sec.querySelector<SVGSVGElement>('[data-string-svg]')!;
+  const stringPath = sec.querySelector<SVGPathElement>('[data-string]')!;
+  const firkiAnchor = sec.querySelector<SVGElement>('[data-firki-anchor]')!;
+  const kiteAnchor = sec.querySelector<SVGElement>('[data-kite-anchor]')!;
+  const veilL = sec.querySelectorAll<HTMLElement>('[data-veil="l"]');
+  const veilR = sec.querySelectorAll<HTMLElement>('[data-veil="r"]');
+  const burst = sec.querySelectorAll<HTMLElement>('[data-burst]');
+
+  const string = { slack: 1 };
+  function drawString() {
+    const box = sec.getBoundingClientRect();
+    const a = firkiAnchor.getBoundingClientRect();
+    const b = kiteAnchor.getBoundingClientRect();
+    const x1 = a.left + a.width / 2 - box.left;
+    const y1 = a.top + a.height / 2 - box.top;
+    const x2 = b.left + b.width / 2 - box.left;
+    const y2 = b.top + b.height / 2 - box.top;
+    const sag = Math.min(90, Math.hypot(x2 - x1, y2 - y1) * 0.18) * string.slack;
+    stringSvg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+    stringPath.setAttribute('d', `M${x1} ${y1} Q${(x1 + x2) / 2 + sag * 0.6} ${(y1 + y2) / 2 + sag} ${x2} ${y2}`);
+  }
+
+  let visible = false;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) drawString();
+  }).observe(sec);
+  gsap.ticker.add(() => visible && drawString());
+  window.addEventListener('resize', drawString);
+
+  function reveal(instant = false) {
+    if (sec.classList.contains('is-revealed')) return;
+    sec.classList.add('is-revealed');
+    btn.disabled = true;
+
+    if (instant) {
+      gsap.set(kite, { top: '4%', left: '80%' });
+      gsap.set([...veilL, ...veilR], { opacity: 0 });
+      return;
+    }
+
+    const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    gsap.set(reel, { svgOrigin: '70 60' });
+    tl.to(reel, { rotation: 1440, duration: 2.4, ease: 'power2.inOut' }, 0)
+      .to(btn, { keyframes: { y: [0, -6, 0, -3, 0] }, duration: 0.8 }, 0)
+      .to(string, { slack: 1.6, duration: 2.4 }, 0)
+      .to(kite, { top: '4%', left: '80%', duration: 2.4, ease: 'power1.inOut' }, 0.1)
+      .to(kite, { keyframes: { rotate: [0, -18, 12, -6, 0] }, duration: 2.4 }, 0.1)
+      .to(veilL, { xPercent: -95, opacity: 0, duration: 1.6, stagger: 0.12, ease: 'power3.inOut' }, 0.9)
+      .to(veilR, { xPercent: 95, opacity: 0, duration: 1.6, stagger: 0.12, ease: 'power3.inOut' }, 0.9)
+      .fromTo(card, { scale: 0.82, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 1.1, ease: 'back.out(1.6)' }, 1.4)
+      .from(card.querySelectorAll('[data-date-part]'), { opacity: 0, y: 18, stagger: 0.14, duration: 0.6 }, 1.7)
+      .fromTo(
+        burst,
+        { opacity: 0, scale: 0, x: 0, y: 0 },
+        {
+          opacity: 1,
+          scale: 1,
+          rotate: 200,
+          x: (_: number, el: HTMLElement) => parseFloat(el.dataset.tx!),
+          y: (_: number, el: HTMLElement) => parseFloat(el.dataset.ty!),
+          stagger: 0.015,
+          duration: 0.9,
+          ease: 'power3.out',
+        },
+        1.9,
+      )
+      .to(burst, { opacity: 0, y: '+=60', duration: 1.2, ease: 'power1.in' }, 2.9)
+      .to(string, { slack: 1.2, duration: 1 }, 2.5);
+  }
+
+  btn.addEventListener('click', () => reveal(prefersReducedMotion));
+  if (prefersReducedMotion) reveal(true);
+</script>

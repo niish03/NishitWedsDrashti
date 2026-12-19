@@ -1,0 +1,413 @@
+---
+import Sathiyo from './svg/Sathiyo.astro';
+import T from './T.astro';
+import { events, venueById, venueEmbed, venueLink } from '../data/wedding';
+
+const mapVenues = [
+  {
+    key: 'ahmedabad',
+    label: 'Ahmedabad',
+    labelGu: 'અમદાવાદ',
+    note: '25 Jan · Haldi & Swaruchi Bhojan',
+    noteGu: '25 જાન્યુ. · હલ્દી અને સ્વરુચિ ભોજન',
+    venue: venueById('palkhi'),
+  },
+  { key: 'unjha', label: 'Unjha', labelGu: 'ઊંઝા', note: '26 Jan · Hast Melap', noteGu: '26 જાન્યુ. · હસ્ત મેળાપ', venue: venueById('namen') },
+];
+---
+<section id="rsvp" class="scene section-light bg-sand" data-scene aria-labelledby="venues-title">
+
+  <div class="relative mx-auto max-w-5xl px-5 py-16 md:py-24">
+    <!-- Venues -->
+    <div class="text-center">
+      <p class="eyebrow text-terracotta" data-reveal><T en="Venues" gu="સ્થળ" guClass="text-sm tracking-normal" /></p>
+      <h2 id="venues-title" class="mt-2 text-[clamp(1.8rem,7vw,2.6rem)] text-maroon" data-reveal>
+        <T en="Find your way" gu="રસ્તો શોધો" enClass="font-display italic" guClass="font-gu-fancy" />
+      </h2>
+    </div>
+
+    <div class="card-ivory mt-8 overflow-hidden" data-reveal>
+      <div class="grid grid-cols-2 border-b border-sandstone" role="tablist" aria-label="Venue city">
+        {mapVenues.map((m, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="venue-tab"
+            id={`tab-${m.key}`}
+            aria-controls={`panel-${m.key}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-venue-tab={m.key}
+          >
+            <T en={m.label} gu={m.labelGu} class="block text-lg font-bold" enClass="font-display" />
+          </button>
+        ))}
+      </div>
+      {mapVenues.map((m, i) => (
+        <div id={`panel-${m.key}`} role="tabpanel" aria-labelledby={`tab-${m.key}`} class="p-4 md:p-6" hidden={i !== 0} data-venue-panel={m.key}>
+          <div class="md:grid md:grid-cols-[1fr_1.3fr] md:items-center md:gap-6">
+            <div class="text-center md:text-left">
+              <p class="eyebrow text-terracotta"><T en={m.note} gu={m.noteGu} guClass="text-sm tracking-normal" /></p>
+              <p class="mt-2 text-2xl text-maroon"><T en={m.venue.name} gu={m.venue.nameGu} enClass="font-display" guClass="font-bold" /></p>
+              <p class="mt-1 text-sm text-kumkum/70"><T en={m.venue.address} gu={m.venue.addressGu} /></p>
+              <a class="btn-brass mt-4 text-sm" href={venueLink(m.venue)} target="_blank" rel="noopener"><T en="Open in Google Maps" gu="ગૂગલ મેપ્સમાં ખોલો" /></a>
+            </div>
+            <div class="map-frame mt-5 md:mt-0" data-map-frame>
+              <a class="map-fallback" href={venueLink(m.venue)} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="h-10 w-10" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+                <span class="text-lg text-maroon"><T en={m.venue.name} gu={m.venue.nameGu} enClass="font-display" guClass="font-bold" /></span>
+                <span class="text-xs uppercase tracking-widest text-terracotta"><T en="Tap to open map" gu="નકશો ખોલવા ટેપ કરો" guClass="tracking-normal" /></span>
+              </a>
+              <iframe
+                title={`Map: ${m.venue.name}`}
+                data-src={venueEmbed(m.venue)}
+                width="100%"
+                height="100%"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- RSVP -->
+    <div class="mt-16 text-center">
+      <div class="mx-auto flex w-max items-center gap-3" data-reveal>
+        <Sathiyo class="w-6" color="#B5532A" />
+        <p class="eyebrow text-terracotta"><T en="RSVP" gu="હાજરી" guClass="text-sm tracking-normal" /></p>
+        <Sathiyo class="w-6" color="#B5532A" />
+      </div>
+      <h2 class="mt-2 text-[clamp(1.8rem,7vw,2.6rem)] text-maroon" data-reveal>
+        <T en="Will you bless us with your presence?" gu="આપની હાજરી અમારા માટે આશીર્વાદ છે" enClass="font-display italic" guClass="font-gu-fancy" />
+      </h2>
+    </div>
+
+    <form class="card-ivory mx-auto mt-8 max-w-xl p-5 text-left md:p-8" data-rsvp novalidate data-reveal>
+      <label class="field">
+        <span><T en="Your name" gu="આપનું નામ" /></span>
+        <input
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          placeholder="ઉદા. રમેશભાઈ પટેલ"
+          data-ph-en="e.g. Rameshbhai Patel"
+          data-ph-gu="ઉદા. રમેશભાઈ પટેલ"
+        />
+      </label>
+
+      <fieldset class="field">
+        <legend><T en="Events you'll attend" gu="આપ કયા પ્રસંગોમાં પધારશો?" /></legend>
+        <div class="grid gap-2 sm:grid-cols-2">
+          {events.map((e) => (
+            <label class="choice">
+              <input type="checkbox" name="events" value={e.name} checked />
+              <T en={e.name} gu={e.nameGu} />
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <span id="guests-label"><T en="Number of guests" gu="મહેમાનોની સંખ્યા" /></span>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+          <input name="guests" type="number" inputmode="numeric" min="1" max="20" value="2" aria-labelledby="guests-label" />
+          <button type="button" data-step="1" aria-label="More guests">+</button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span><T en="Blessings / message" gu="શુભેચ્છા / સંદેશ" /> <span class="text-sm opacity-60"><T en="(optional)" gu="(વૈકલ્પિક)" /></span></span>
+        <textarea
+          name="note"
+          rows="2"
+          placeholder="નવદંપતી માટે આપની શુભેચ્છા"
+          data-ph-en="Your wishes for the couple"
+          data-ph-gu="નવદંપતી માટે આપની શુભેચ્છા"
+        ></textarea>
+      </label>
+
+      <p class="mb-3 hidden text-sm font-semibold text-[#B3122E]" data-rsvp-error role="alert"></p>
+
+      <button type="submit" class="btn-wa">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+        <T en="Confirm via WhatsApp" gu="વોટ્સએપથી જણાવો" />
+      </button>
+      <p class="mt-3 text-center text-xs text-kumkum/60">
+        <T en="Opens WhatsApp with your RSVP ready to send to the Methaniya family." gu="આપનો જવાબ મેથાણીયા પરિવારને મોકલવા વોટ્સએપ ખુલશે." />
+      </p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .venue-tab {
+    min-height: 56px;
+    padding: 0.75rem;
+    color: rgba(92, 10, 27, 0.6);
+    transition: background 0.2s, color 0.2s;
+  }
+  .venue-tab[aria-selected='true'] {
+    color: #38040e;
+    background: linear-gradient(135deg, #f6e6b4, #d4af37);
+  }
+  .map-frame {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 75%;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 2px solid #e3c9a0;
+    background: #f3e6cf;
+    isolation: isolate;
+  }
+  @media (min-width: 768px) {
+    .map-frame {
+      padding-bottom: 62.5%;
+    }
+  }
+  .map-frame iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    /* iOS Safari ignores width:100% on iframes; 1px + min-width forces the box */
+    width: 1px;
+    min-width: 100%;
+    height: 100%;
+    max-width: none;
+    border: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .map-frame[data-state='loaded'] iframe {
+    opacity: 1;
+  }
+  .map-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 1rem;
+    text-align: center;
+    color: #b5532a;
+    background: radial-gradient(circle at 50% 40%, rgba(224, 159, 62, 0.18), transparent 65%);
+  }
+  .map-frame[data-state='failed'] .map-fallback {
+    z-index: 2;
+  }
+  .field {
+    display: block;
+    margin-bottom: 1.1rem;
+    border: 0;
+    padding: 0;
+  }
+  .field > span,
+  .field > legend {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: #5c0a1b;
+  }
+  .field input[type='text'],
+  .field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(92, 10, 27, 0.3);
+    background: #fffdf7;
+    color: #38040e;
+    font-size: 1rem;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: 2px solid #d4af37;
+    outline-offset: 1px;
+  }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(92, 10, 27, 0.25);
+    background: #fffdf7;
+    cursor: pointer;
+    color: #38040e;
+    font-weight: 500;
+  }
+  .choice:has(input:checked) {
+    border-color: #5c0a1b;
+    background: #f6e6b4;
+  }
+  .choice input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: #5c0a1b;
+    flex: none;
+  }
+  .stepper {
+    display: grid;
+    grid-template-columns: 48px 1fr 48px;
+    max-width: 200px;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid rgba(92, 10, 27, 0.3);
+  }
+  .stepper button {
+    height: 48px;
+    font-size: 1.4rem;
+    color: #38040e;
+    background: #f6e6b4;
+  }
+  .stepper input {
+    width: 100%;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: #fffdf7;
+    color: #38040e;
+    -moz-appearance: textfield;
+  }
+  .stepper input::-webkit-inner-spin-button,
+  .stepper input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+  }
+  .btn-wa {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    box-shadow: 0 10px 24px -10px rgba(18, 140, 126, 0.8);
+  }
+</style>
+
+<script>
+  import { whatsappNumber } from '../data/wedding';
+  import { tr } from '../scripts/lang';
+
+  // Venue maps: only set an iframe's src once its panel is laid out at full size,
+  // otherwise Google sizes the map to whatever box existed at load time.
+  const panels = document.querySelectorAll<HTMLElement>('[data-venue-panel]');
+  const loadedWidth = new WeakMap<HTMLIFrameElement, number>();
+  let mapsNear = false;
+
+  const loadMap = (frame: HTMLElement, force = false) => {
+    const iframe = frame.querySelector('iframe')!;
+    const w = iframe.offsetWidth;
+    if (w < 50 || (!force && loadedWidth.has(iframe))) return;
+    loadedWidth.set(iframe, w);
+    frame.dataset.state = 'loading';
+    const timer = setTimeout(() => (frame.dataset.state = 'failed'), 12000);
+    iframe.onload = () => {
+      clearTimeout(timer);
+      frame.dataset.state = 'loaded';
+    };
+    iframe.src = iframe.dataset.src!;
+  };
+
+  const loadVisibleMap = () => {
+    if (!mapsNear) return;
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const panel = [...panels].find((p) => !p.hidden);
+        const frame = panel?.querySelector<HTMLElement>('[data-map-frame]');
+        if (frame) loadMap(frame);
+      }),
+    );
+  };
+
+  new IntersectionObserver(
+    (entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      mapsNear = true;
+      io.disconnect();
+      loadVisibleMap();
+    },
+    { rootMargin: '400px 0px' },
+  ).observe(document.querySelector('#rsvp')!);
+
+  let resizeTimer: ReturnType<typeof setTimeout>;
+  new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      document.querySelectorAll<HTMLElement>('[data-map-frame]').forEach((frame) => {
+        const iframe = frame.querySelector('iframe')!;
+        const prev = loadedWidth.get(iframe);
+        const now = iframe.offsetWidth;
+        if (prev && now > 50 && Math.abs(now - prev) > 40) loadMap(frame, true);
+      });
+    }, 300);
+  }).observe(document.querySelector('[data-venue-panel]')!.parentElement!);
+
+  // Venue tabs
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-venue-tab]');
+  tabs.forEach((tab) =>
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      panels.forEach((p) => (p.hidden = p.dataset.venuePanel !== tab.dataset.venueTab));
+      mapsNear = true;
+      loadVisibleMap();
+    }),
+  );
+
+  // WhatsApp RSVP
+  const form = document.querySelector<HTMLFormElement>('[data-rsvp]')!;
+  const err = form.querySelector<HTMLElement>('[data-rsvp-error]')!;
+  const guests = form.querySelector<HTMLInputElement>('input[name="guests"]')!;
+  form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const v = Math.min(20, Math.max(1, (parseInt(guests.value) || 1) + parseInt(b.dataset.step!)));
+      guests.value = String(v);
+    }),
+  );
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const chosen = data.getAll('events').map(String);
+    const count = Math.min(20, Math.max(1, parseInt(String(data.get('guests'))) || 1));
+    const note = String(data.get('note') || '').trim();
+
+    const problems = [];
+    if (!name) problems.push(tr('your name', 'આપનું નામ'));
+    if (!chosen.length) problems.push(tr('at least one event', 'ઓછામાં ઓછો એક પ્રસંગ'));
+    if (problems.length) {
+      err.textContent = tr(`Please add ${problems.join(', ')}.`, `કૃપા કરી ${problems.join(', ')} ઉમેરો.`);
+      err.classList.remove('hidden');
+      return;
+    }
+    err.classList.add('hidden');
+
+    const msg = [
+      '🙏 જય શ્રી કૃષ્ણ! Jai Shree Krishna!',
+      '',
+      '*RSVP — Nishit weds Drashti* 💍',
+      '',
+      `👤 Name: ${name}`,
+      `👥 Guests: ${count}`,
+      `📅 Attending:`,
+      ...chosen.map((c) => `   • ${c}`),
+      ...(note ? ['', `💌 Message: ${note}`] : []),
+      '',
+      'Looking forward to the celebrations! 🌼',
+    ].join('\n');
+
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+</script>

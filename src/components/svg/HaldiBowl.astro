@@ -1,0 +1,27 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+const uid = `hb-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class={cls} viewBox="0 0 200 130" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`${uid}-b`} x1="0" x2="1">
+      <stop offset="0" stop-color="#6E4E12" />
+      <stop offset="0.4" stop-color="#D4AF37" />
+      <stop offset="0.55" stop-color="#FFF1BE" />
+      <stop offset="1" stop-color="#5E420E" />
+    </linearGradient>
+    <radialGradient id={`${uid}-h`} cx="45%" cy="40%">
+      <stop offset="0" stop-color="#FFD34E" />
+      <stop offset="1" stop-color="#E09F3E" />
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="44" rx="86" ry="20" fill={`url(#${uid}-h)`} />
+  <path d="M60 40 q8 -10 16 0 M110 36 q8 -10 16 0" stroke="#C77A1A" stroke-width="2" fill="none" />
+  <circle cx="92" cy="40" r="5" fill="#B3122E" />
+  <path d="M14 44 Q20 110 100 116 Q180 110 186 44 Q180 64 100 66 Q20 64 14 44 Z" fill={`url(#${uid}-b)`} stroke="#5E420E" stroke-width="1.5" />
+  <path d="M40 82 Q100 96 160 82" stroke="#5C0A1B" stroke-width="3" fill="none" opacity="0.6" />
+  <ellipse cx="100" cy="122" rx="40" ry="7" fill={`url(#${uid}-b)`} />
+</svg>

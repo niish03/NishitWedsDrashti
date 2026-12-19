@@ -1,0 +1,202 @@
+---
+import RajwadiHomeHero from './RajwadiHomeHero.astro';
+import FirkiDateReveal from './FirkiDateReveal.astro';
+---
+<div class="hero-portal" data-hero-portal>
+  <div class="hero-portal-stage">
+    <div class="portal-date" data-portal-date>
+      <FirkiDateReveal />
+    </div>
+    <div class="portal-hero" data-portal-hero>
+      <RajwadiHomeHero />
+    </div>
+  </div>
+  <div id="date-reveal-landed" class="portal-landed-anchor" aria-hidden="true"></div>
+</div>
+
+<style>
+  .hero-portal {
+    position: relative;
+    height: 245svh;
+    overflow-x: clip;
+  }
+  .hero-portal-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 600px;
+    overflow: clip;
+    isolation: isolate;
+  }
+  .portal-date,
+  .portal-hero {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .portal-date {
+    z-index: 1;
+  }
+  .portal-hero {
+    z-index: 10;
+    will-change: opacity;
+  }
+  .portal-date :global(.firki),
+  .portal-hero :global(.hero) {
+    height: 100%;
+    min-height: 100%;
+  }
+  /* Lands the scroll-cue anchor right where the portal finishes and Dheel Chhodo is settled. */
+  .portal-landed-anchor {
+    position: absolute;
+    left: 0;
+    bottom: 100svh;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  @media (min-width: 768px) {
+    .hero-portal {
+      height: 270svh;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-portal {
+      height: auto;
+    }
+    .hero-portal-stage {
+      position: relative;
+      height: auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .portal-date,
+    .portal-hero {
+      position: relative;
+      inset: auto;
+      height: auto;
+    }
+    .portal-landed-anchor {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from '../scripts/scroll';
+  import { MQ, type MqConditions } from '../scripts/parallax';
+
+  const portal = document.querySelector<HTMLElement>('[data-hero-portal]');
+  if (portal) {
+    const portalHero = portal.querySelector<HTMLElement>('[data-portal-hero]')!;
+    const heroScene = portal.querySelector<HTMLElement>('[data-hero-layer="scene"]')!;
+    const heroSky = portal.querySelector<HTMLElement>('[data-hero-sky]')!;
+    const heroScrim = portal.querySelector<HTMLElement>('[data-hero-scrim]')!;
+    const heroCopy = portal.querySelector<HTMLElement>('[data-hero-layer="copy"]')!;
+    const heroCue = portal.querySelector<HTMLElement>('[data-hero-cue]')!;
+    const heroProps = portal.querySelectorAll<HTMLElement>('[data-prop]');
+
+    const firkiBg = portal.querySelector<HTMLElement>('[data-firki-bg]')!;
+    const firkiHead = portal.querySelector<HTMLElement>('[data-firki-head]')!;
+    const firkiDock = portal.querySelector<HTMLElement>('[data-firki-dock]')!;
+    const kite = portal.querySelector<HTMLElement>('[data-kite]')!;
+    const stringSvg = portal.querySelector<SVGSVGElement>('[data-string-svg]')!;
+    const veilClouds = portal.querySelectorAll<HTMLElement>('.veil-cloud');
+
+    const mm = gsap.matchMedia();
+    mm.add(MQ, (ctx) => {
+      const { isDesktop, reduce } = ctx.conditions as MqConditions;
+      if (reduce) return;
+
+      const zoomScale = isDesktop ? 5.2 : 4.6;
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: portal,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.9,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            portalHero.style.pointerEvents = self.progress > 0.56 ? 'none' : '';
+          },
+        },
+      });
+
+      // Phase 1: Depart courtyard — fade UI & foreground props, crossfade open sky into Uttarayan clouds
+      tl.to(heroCue, { opacity: 0, y: 16, duration: 0.12 }, 0)
+        .to(heroCopy, { yPercent: -45, opacity: 0, duration: 0.24, ease: 'power1.in' }, 0)
+        .to(heroSky, { opacity: 0, duration: 0.32, ease: 'power1.inOut' }, 0.04)
+        .to(heroScrim, { opacity: 0, duration: 0.35 }, 0.05)
+        .to(heroScene, { scale: zoomScale, duration: 0.62, ease: 'power2.in' }, 0)
+        .to(portalHero, { opacity: 0, duration: 0.16, ease: 'power1.in' }, 0.46);
+
+      heroProps.forEach((p, i) => {
+        tl.to(
+          p,
+          {
+            xPercent: (i ? 45 : -45) * (isDesktop ? 1 : 0.7),
+            yPercent: 35,
+            scale: 1.4,
+            opacity: 0,
+            duration: 0.28,
+            ease: 'power1.in',
+          },
+          0,
+        );
+      });
+
+      // Phase 2: Descend from the open sky into the pol & land on Dheel Chhodo with layered parallax
+      tl.fromTo(
+        firkiBg,
+        { scale: 1.32, yPercent: 10 },
+        { scale: 1, yPercent: 0, duration: 0.64, ease: 'power2.out' },
+        0.28,
+      );
+
+      veilClouds.forEach((cloud) => {
+        const depth = parseFloat(cloud.dataset.depth ?? '1');
+        const isLeft = cloud.querySelector('[data-veil="l"]') !== null;
+        tl.fromTo(
+          cloud,
+          {
+            y: -45 * depth,
+            xPercent: (isLeft ? -18 : 18) * depth,
+            opacity: 0.25,
+          },
+          {
+            y: 0,
+            xPercent: 0,
+            opacity: 1,
+            duration: 0.52,
+            ease: 'power2.out',
+          },
+          0.34,
+        );
+      });
+
+      tl.fromTo(
+        firkiHead,
+        { y: 38, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.34, ease: 'power2.out' },
+        0.52,
+      )
+        .fromTo(
+          kite,
+          { y: -85, x: 45, scale: 0.72, opacity: 0 },
+          { y: 0, x: 0, scale: 1, opacity: 1, duration: 0.36, ease: 'power2.out' },
+          0.56,
+        )
+        .fromTo(stringSvg, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: 'power1.out' }, 0.62)
+        .fromTo(
+          firkiDock,
+          { y: 70, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' },
+          0.6,
+        );
+    });
+  }
+</script>

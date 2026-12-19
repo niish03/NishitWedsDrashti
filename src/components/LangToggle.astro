@@ -1,0 +1,51 @@
+<div class="lang-toggle" role="group" aria-label="Language / ભાષા">
+  <button type="button" data-set-lang="en" lang="en">EN</button>
+  <button type="button" data-set-lang="gu" lang="gu" class="gu">ગુ</button>
+</div>
+
+<style>
+  .lang-toggle {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    z-index: 120;
+    display: flex;
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(56, 4, 14, 0.72);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .lang-toggle button {
+    min-width: 34px;
+    height: 28px;
+    padding: 0 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: rgba(246, 230, 180, 0.75);
+    transition: background 0.25s, color 0.25s;
+  }
+  .lang-toggle button.gu {
+    font-size: 0.85rem;
+  }
+  :global(html:not([data-lang='en'])) .lang-toggle [data-set-lang='gu'],
+  :global(html[data-lang='en']) .lang-toggle [data-set-lang='en'] {
+    color: #38040e;
+    background: linear-gradient(135deg, #f6e6b4, #d4af37);
+  }
+</style>
+
+<script>
+  import { setLang, getLang, onLangChange, type Lang } from '../scripts/lang';
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-lang]');
+  const sync = (lang: Lang) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+  buttons.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang as Lang)));
+  sync(getLang());
+  onLangChange(sync);
+</script>

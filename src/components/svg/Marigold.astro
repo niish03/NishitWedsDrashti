@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string;
+  color?: string;
+  core?: string;
+}
+const { class: cls = '', color = '#E09F3E', core = '#B5541B' } = Astro.props;
+const petals = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+<svg class={cls} viewBox="-20 -20 40 40" aria-hidden="true" focusable="false">
+  {petals.map((a) => (
+    <ellipse cx="0" cy="-10" rx="5.2" ry="9" fill={color} transform={`rotate(${a})`} />
+  ))}
+  {petals.map((a) => (
+    <ellipse cx="0" cy="-6" rx="3.6" ry="6" fill={core} opacity="0.55" transform={`rotate(${a + 15})`} />
+  ))}
+  <circle r="4" fill={core} />
+</svg>

@@ -1,0 +1,44 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+const uid = `th-${Math.random().toString(36).slice(2, 8)}`;
+const katoris = [
+  { a: 0, c: '#E09F3E' },
+  { a: 60, c: '#B3122E' },
+  { a: 120, c: '#2E7D32' },
+  { a: 180, c: '#F6E6B4' },
+  { a: 240, c: '#C77A1A' },
+  { a: 300, c: '#7B3F00' },
+];
+const dots = Array.from({ length: 36 }, (_, i) => i * 10);
+---
+<svg class={cls} viewBox="-120 -120 240 240" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id={`${uid}-p`}>
+      <stop offset="0" stop-color="#FFF1BE" />
+      <stop offset="0.7" stop-color="#D4AF37" />
+      <stop offset="1" stop-color="#6E4E12" />
+    </radialGradient>
+    <linearGradient id={`${uid}-k`} x1="0" x2="1">
+      <stop offset="0" stop-color="#8A6A1F" />
+      <stop offset="0.5" stop-color="#FFF1BE" />
+      <stop offset="1" stop-color="#8A6A1F" />
+    </linearGradient>
+  </defs>
+  <circle r="116" fill={`url(#${uid}-p)`} />
+  <circle r="104" fill="none" stroke="#6E4E12" stroke-width="2" />
+  {dots.map((a) => (
+    <circle cx="0" cy="-110" r="2.4" fill="#6E4E12" transform={`rotate(${a})`} />
+  ))}
+  {katoris.map(({ a, c }) => (
+    <g transform={`rotate(${a}) translate(0 -70)`}>
+      <circle r="22" fill={`url(#${uid}-k)`} />
+      <circle r="17" fill={c} />
+    </g>
+  ))}
+  <circle r="30" fill="#F3E2B3" stroke="#C9A55A" stroke-width="2" />
+  <circle r="20" fill="none" stroke="#C9A55A" stroke-width="1.5" stroke-dasharray="3 3" />
+  <circle r="6" fill="#E09F3E" />
+</svg>

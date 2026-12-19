@@ -1,0 +1,44 @@
+---
+interface Props {
+  class?: string;
+  /** base and shadow tints */
+  tint?: string;
+  shade?: string;
+  variant?: 1 | 2 | 3;
+}
+const { class: cls = '', tint = '#FFFFFF', shade = '#F3D9C4', variant = 1 } = Astro.props;
+const id = `cl-${variant}-${tint.slice(1)}-${shade.slice(1)}`;
+const puffs = {
+  1: [
+    [52, 62, 30],
+    [88, 44, 38],
+    [128, 50, 32],
+    [158, 66, 24],
+    [30, 72, 20],
+  ],
+  2: [
+    [40, 66, 24],
+    [74, 52, 30],
+    [112, 40, 36],
+    [150, 56, 28],
+    [178, 70, 18],
+  ],
+  3: [
+    [60, 60, 26],
+    [100, 50, 34],
+    [140, 62, 26],
+  ],
+}[variant];
+---
+<svg class={cls} viewBox="0 0 200 100" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
+      <stop offset=".35" stop-color={tint} />
+      <stop offset="1" stop-color={shade} />
+    </linearGradient>
+  </defs>
+  <g fill={`url(#${id})`}>
+    {puffs.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} />)}
+    <rect x="22" y="66" width="160" height="26" rx="13" />
+  </g>
+</svg>

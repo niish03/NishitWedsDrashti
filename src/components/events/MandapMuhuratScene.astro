@@ -1,0 +1,111 @@
+---
+import EventCard from './EventCard.astro';
+import Kalash from '../svg/Kalash.astro';
+import GaneshMotif from '../svg/GaneshMotif.astro';
+import Toran from '../svg/Toran.astro';
+import BananaLeaf from '../svg/BananaLeaf.astro';
+import { events } from '../../data/wedding';
+const event = events.find((e) => e.id === 'mandap')!;
+---
+<section id="ev-mandap" class="ev mandap" aria-label={event.name}>
+  <div class="ev-stage">
+    <div class="layer mandap-bg" aria-hidden="true">
+      <div class="mandap-dots" data-m="dots"></div>
+      <div class="mandap-halo" data-m="halo"></div>
+    </div>
+
+    <div class="layer z-[1]" aria-hidden="true">
+      <div class="absolute bottom-0 left-[-6%] h-[78%] w-[26%] md:left-[2%] md:w-[11%]" data-m="pillar-l">
+        <img src="/scenes/sandstone-pillar.webp" alt="" class="pillar-img" loading="lazy" decoding="async" width="443" height="1298" />
+      </div>
+      <div class="absolute bottom-0 right-[-6%] h-[78%] w-[26%] md:right-[2%] md:w-[11%]" data-m="pillar-r">
+        <img src="/scenes/sandstone-pillar.webp" alt="" class="pillar-img -scale-x-100" loading="lazy" decoding="async" width="443" height="1298" />
+      </div>
+      <div class="absolute bottom-[-4%] left-[-12%] w-[34%] origin-bottom md:left-[-3%] md:w-[13%]" data-m="leaf-l">
+        <BananaLeaf class="w-full" />
+      </div>
+      <div class="absolute bottom-[-4%] right-[-12%] w-[34%] origin-bottom md:right-[-3%] md:w-[13%]" data-m="leaf-r">
+        <BananaLeaf class="w-full -scale-x-100" />
+      </div>
+    </div>
+
+    <div class="layer z-[4]" aria-hidden="true">
+      <div class="absolute inset-x-0 top-0" data-m="toran">
+        <Toran class="block h-[clamp(90px,18vw,170px)] w-full" strands={14} embroidered />
+      </div>
+    </div>
+
+    <div class="ev-visual flex flex-col items-center" aria-hidden="true">
+      <div class="relative" data-m="ganesh">
+        <div class="ganesh-glow"></div>
+        <GaneshMotif class="relative w-[clamp(110px,32vw,190px)]" color="#B5532A" />
+      </div>
+      <div class="-mt-2" data-m="kalash">
+        <Kalash class="w-[clamp(120px,34vw,220px)] drop-shadow-[0_14px_24px_rgba(138,90,28,0.35)]" />
+      </div>
+    </div>
+
+    <div class="ev-content">
+      <EventCard event={event} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .mandap-bg {
+    background: radial-gradient(ellipse at 50% 35%, #fffaf0 0%, #fbf6ec 45%, #f3e6cf 100%);
+  }
+  .mandap-dots {
+    position: absolute;
+    inset: -30% 0;
+    background-image:
+      radial-gradient(circle at 30% 30%, rgba(92, 10, 27, 0.07) 1.6px, transparent 2.4px),
+      radial-gradient(circle at 70% 70%, rgba(181, 83, 42, 0.08) 1.2px, transparent 2px);
+    background-size: 24px 24px;
+  }
+  .pillar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    filter: drop-shadow(0 12px 18px rgba(138, 90, 28, 0.3));
+  }
+  .mandap-halo {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    width: min(120vw, 900px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(224, 159, 62, 0.22), transparent 60%);
+  }
+  .ganesh-glow {
+    position: absolute;
+    inset: -30%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(246, 195, 91, 0.35), transparent 65%);
+  }
+</style>
+
+<script>
+  import { sceneTimeline } from '../../scripts/sceneTimeline';
+
+  const sec = document.getElementById('ev-mandap')!;
+  const m = (k: string) => sec.querySelector<HTMLElement>(`[data-m="${k}"]`)!;
+
+  sceneTimeline(sec, (tl, { f, isDesktop }) => {
+    tl.fromTo(m('dots'), { yPercent: -8 * f }, { yPercent: 8 * f, duration: 1 }, 0)
+      .from(m('halo'), { scale: 0.5, opacity: 0, duration: 0.5 }, 0)
+      .from(m('pillar-l'), { yPercent: 70 * f, duration: 0.45, ease: 'power2.out' }, 0)
+      .from(m('pillar-r'), { yPercent: 70 * f, duration: 0.45, ease: 'power2.out' }, 0.05)
+      .from(m('toran'), { yPercent: -110, duration: 0.35, ease: 'back.out(1.4)' }, 0.15)
+      .from(m('leaf-l'), { xPercent: -80, rotate: -25, duration: 0.4, ease: 'power2.out' }, 0.2)
+      .from(m('leaf-r'), { xPercent: 80, rotate: 25, duration: 0.4, ease: 'power2.out' }, 0.22)
+      .from(m('kalash'), { scale: 0.4, opacity: 0, y: 60 * f, duration: 0.4, ease: 'back.out(1.6)' }, 0.25)
+      .from(m('ganesh'), { opacity: 0, scale: 0.7, y: -30 * f, duration: 0.4, ease: 'power2.out' }, 0.4)
+      .to(m('leaf-l'), { rotate: -6, duration: 0.3, ease: 'sine.inOut' }, 0.65)
+      .to(m('leaf-r'), { rotate: 6, duration: 0.3, ease: 'sine.inOut' }, 0.65)
+      .to(m('kalash'), { y: isDesktop ? -16 : -8, duration: 0.35 }, 0.65);
+  });
+</script>

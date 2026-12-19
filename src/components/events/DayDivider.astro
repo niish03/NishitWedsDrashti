@@ -1,0 +1,26 @@
+---
+import Sathiyo from '../svg/Sathiyo.astro';
+import T from '../T.astro';
+import type { WeddingDay } from '../../data/wedding';
+
+interface Props {
+  day: WeddingDay;
+  index: number;
+}
+const { day, index } = Astro.props;
+---
+<section class="day-divider section-light relative z-[3] overflow-clip bg-sand px-5 py-16 text-center md:py-24" data-day-divider>
+  <div class="relative mx-auto max-w-2xl">
+    <div class="mx-auto mb-4 flex items-center justify-center gap-3" data-reveal>
+      <Sathiyo class="w-7" color="#B5532A" />
+      <p class="eyebrow text-maroon"><T en={`Day ${index + 1} · ${day.city}`} gu={`દિવસ ${index + 1} · ${day.cityGu}`} class="tracking-[0.2em]" /></p>
+      <Sathiyo class="w-7" color="#B5532A" />
+    </div>
+    <p class="my-4 text-[clamp(2.4rem,11vw,4.4rem)] font-bold leading-tight text-terracotta-gradient shimmer" data-reveal>
+      <T en={day.dateLabel} gu={day.dateGu} enClass="font-display" guClass="font-gu-fancy text-[0.88em]" />
+    </p>
+    <p class="text-[clamp(1rem,4.4vw,1.35rem)] text-kumkum/80" data-reveal>
+      <T en={day.weekday} gu={`${day.tithiGu} · ${day.weekdayGu}`} enClass="font-serif italic" />
+    </p>
+  </div>
+</section>

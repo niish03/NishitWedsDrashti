@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<defs>
+<radialGradient id="g" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#D4AF37" stop-opacity=".35"/><stop offset="1" stop-color="#0F5257"/></radialGradient>
+<pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.8" fill="#D4AF37" opacity=".35"/><circle cx="18" cy="18" r="1.3" fill="#D4AF37" opacity=".25"/></pattern>
+</defs>
+<rect width="600" height="700" fill="#0F5257"/><rect width="600" height="700" fill="url(#g)"/><rect width="600" height="700" fill="url(#d)"/>
+<path d="M180 460 V320 Q180 200 300 160 Q420 200 420 320 V460 Z" fill="none" stroke="#D4AF37" stroke-width="3" opacity=".8"/>
+<circle cx="300" cy="330" r="34" fill="none" stroke="#D4AF37" stroke-width="2" opacity=".7"/>
+<path d="M240 430 Q300 370 360 430" fill="none" stroke="#D4AF37" stroke-width="2" opacity=".7"/>
+<text x="300" y="660" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#D4AF37" opacity=".85" letter-spacing="4">PHOTO 6</text>
+</svg>

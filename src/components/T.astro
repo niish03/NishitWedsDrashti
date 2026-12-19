@@ -1,0 +1,12 @@
+---
+interface Props {
+  en: string;
+  gu: string;
+  class?: string;
+  /** extra classes for the English span only, e.g. a Latin display font */
+  enClass?: string;
+  guClass?: string;
+}
+const { en, gu, class: cls, enClass, guClass } = Astro.props;
+---
+<span class:list={['t-en', cls, enClass]} lang="en">{en}</span><span class:list={['t-gu gu', cls, guClass]} lang="gu">{gu}</span>

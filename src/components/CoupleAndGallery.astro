@@ -1,0 +1,209 @@
+---
+import JharokhaArch from './svg/JharokhaArch.astro';
+import PatolaBorder from './svg/PatolaBorder.astro';
+import Marigold from './svg/Marigold.astro';
+import T from './T.astro';
+import { couple, families, gallery, loveStory } from '../data/wedding';
+
+const aspect = { tall: 'aspect-[600/860]', mid: 'aspect-[600/700]', short: 'aspect-[600/520]' } as const;
+const groomPhoto = gallery[0];
+const bridePhoto = gallery[1];
+---
+<section id="couple" class="scene section-light" data-scene aria-labelledby="couple-title">
+  <div class="couple-photo" aria-hidden="true" data-speed="0.12">
+    <img src="/scenes/courtyard-light.webp" alt="" loading="lazy" decoding="async" width="768" height="1376" />
+  </div>
+  <div class="layer" aria-hidden="true">
+    <div class="absolute left-[6%] top-[8%] w-10 md:w-14" data-speed="-0.5" data-rotate="160"><Marigold class="w-full" /></div>
+    <div class="absolute right-[8%] top-[22%] w-8 md:w-12" data-speed="0.4" data-rotate="-120"><Marigold class="w-full" color="#F6C35B" /></div>
+  </div>
+
+  <div class="relative mx-auto max-w-5xl px-5 pb-16 pt-16 md:pt-24">
+    <h2 id="couple-title" class="text-center text-[clamp(2rem,8vw,3.4rem)] text-terracotta-gradient shimmer" data-reveal>
+      <T en={`${couple.groom} & ${couple.bride}`} gu={`${couple.groomGuName} અને ${couple.brideGuName}`} enClass="font-royal" guClass="font-gu-fancy" />
+    </h2>
+
+    <div class="mt-10 grid grid-cols-2 gap-3 md:gap-10">
+      <figure class="text-center" data-reveal>
+        <JharokhaArch class="mx-auto aspect-[400/560] w-full max-w-[300px]" color="#B5532A" fill="rgba(243,230,207,0.85)">
+          <img src={groomPhoto.src} alt={couple.groom} class="portrait" loading="lazy" decoding="async" />
+        </JharokhaArch>
+        <figcaption class="mt-3">
+          <span class="block text-[clamp(1.1rem,4.6vw,1.6rem)] font-bold text-maroon"><T en={`Chi. ${couple.groom}`} gu={couple.groomGu} enClass="font-display" guClass="font-gu-fancy" /></span>
+          <span class="mt-1 block text-[0.78rem] text-kumkum/70 md:text-sm"><T en={families.groom.parentsEn} gu={families.groom.parentsGu} /></span>
+        </figcaption>
+      </figure>
+      <figure class="text-center md:mt-16" data-reveal>
+        <JharokhaArch class="mx-auto aspect-[400/560] w-full max-w-[300px]" color="#B5532A" fill="rgba(243,230,207,0.85)">
+          <img src={bridePhoto.src} alt={couple.bride} class="portrait" loading="lazy" decoding="async" />
+        </JharokhaArch>
+        <figcaption class="mt-3">
+          <span class="block text-[clamp(1.1rem,4.6vw,1.6rem)] font-bold text-maroon"><T en={`Chi. ${couple.bride}`} gu={couple.brideGu} enClass="font-display" guClass="font-gu-fancy" /></span>
+          <span class="mt-1 block text-[0.78rem] text-kumkum/70 md:text-sm"><T en={families.bride.parentsEn} gu={families.bride.parentsGu} /></span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <blockquote class="mx-auto mt-10 max-w-2xl text-center text-[clamp(1.15rem,4.6vw,1.5rem)] leading-relaxed text-kumkum/85" data-reveal>
+      <T en={`“${loveStory.en}”`} gu={`“${loveStory.gu}”`} enClass="font-serif italic" guClass="text-[0.85em]" />
+    </blockquote>
+  </div>
+
+  <PatolaBorder class="relative block" color="#B5532A" accent="#D4AF37" />
+
+  <div class="gallery relative" data-gallery>
+    <h3 id="gallery-title" class="text-center text-[clamp(1.8rem,7vw,2.8rem)] text-maroon" data-reveal><T en="Our Gallery" gu="અમારી ગેલેરી" enClass="font-display italic" guClass="font-gu-fancy" /></h3>
+
+    <div class="gallery-viewport" data-gallery-viewport role="region" aria-labelledby="gallery-title" tabindex="0">
+      <ul class="gallery-track" data-gallery-track>
+        {gallery.map((g) => (
+          <li class:list={['gallery-item', aspect[g.h]]}>
+            <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .couple-photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(100%, 768px);
+    aspect-ratio: 768 / 1376;
+    min-height: min(100svh, 900px);
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 65%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 65%, transparent 100%);
+  }
+  .couple-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(251, 246, 236, 0.55), rgba(251, 246, 236, 0.2) 100%);
+  }
+  .couple-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    opacity: 0.7;
+  }
+  .portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    border-radius: 999px 999px 0.5rem 0.5rem;
+  }
+  .gallery {
+    --photo-h: min(42svh, 420px);
+    --gap: 0.9rem;
+    --pad: 6vw;
+    padding-block: 3.5rem;
+    overflow: hidden;
+  }
+  .gallery-viewport {
+    margin-top: 2rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .gallery-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .gallery-viewport:focus-visible {
+    outline: 2px solid rgba(181, 83, 42, 0.7);
+    outline-offset: 4px;
+  }
+  .is-sliding .gallery-viewport {
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+  .gallery-track {
+    display: flex;
+    gap: var(--gap);
+    width: max-content;
+    padding: 0.75rem var(--pad);
+    margin: 0 auto;
+    list-style: none;
+  }
+  .is-sliding .gallery-track {
+    will-change: transform;
+  }
+  .gallery-item {
+    flex: none;
+    height: var(--photo-h);
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid #e3c9a0;
+    box-shadow: 0 18px 36px -22px rgba(138, 90, 28, 0.55);
+    background: #f3e6cf;
+    scroll-snap-align: start;
+  }
+  .gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  @media (min-width: 768px) {
+    .couple-photo img {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    }
+    .gallery {
+      --photo-h: min(45vh, 420px);
+      --gap: 1.5rem;
+      --pad: max(6vw, calc((100vw - 72rem) / 2));
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from '../scripts/scroll';
+  import { MQ, type MqConditions } from '../scripts/parallax';
+
+  const gal = document.querySelector<HTMLElement>('[data-gallery]')!;
+  const viewport = gal.querySelector<HTMLElement>('[data-gallery-viewport]')!;
+  const track = gal.querySelector<HTMLElement>('[data-gallery-track]')!;
+  const overflow = () => Math.max(0, track.offsetWidth - viewport.clientWidth);
+  const lead = () => viewport.clientWidth * 0.12;
+
+  const mm = gsap.matchMedia();
+  mm.add(MQ, (ctx) => {
+    const { reduce } = ctx.conditions as MqConditions;
+    if (reduce) return;
+
+    gal.classList.add('is-sliding');
+    viewport.removeAttribute('tabindex');
+
+    gsap.fromTo(
+      track,
+      { x: () => lead() },
+      {
+        x: () => -overflow() - (overflow() ? 0 : lead()),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: gal,
+          start: 'top 85%',
+          end: 'bottom 15%',
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      },
+    );
+
+    return () => {
+      gal.classList.remove('is-sliding');
+      viewport.setAttribute('tabindex', '0');
+    };
+  });
+</script>

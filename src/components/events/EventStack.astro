@@ -1,0 +1,353 @@
+---
+import Kalash from '../svg/Kalash.astro';
+import HaldiBowl from '../svg/HaldiBowl.astro';
+import Thali from '../svg/Thali.astro';
+import JaanCar from '../svg/JaanCar.astro';
+import AgniKund from '../svg/AgniKund.astro';
+import T from '../T.astro';
+import { days, events } from '../../data/wedding';
+
+const sectionIds: Record<string, string> = {
+  mandap: 'ev-mandap',
+  haldi: 'ev-haldi',
+  bhojan: 'ev-bhojan',
+  jaan: 'ev-jaan',
+  hast: 'ev-hast',
+};
+const tints: Record<string, string> = {
+  mandap: '#5C0A1B',
+  haldi: '#E09F3E',
+  bhojan: '#B5532A',
+  jaan: '#0F5257',
+  hast: '#B3122E',
+};
+// '25 January 2027' -> '25 Jan', 'તા. 25-1-2027' -> 'તા. 25-1'
+const shortDate = (label: string) => label.split(' ').slice(0, 2).map((w, k) => (k ? w.slice(0, 3) : w)).join(' ');
+const shortDateGu = (label: string) => label.replace(/-\d{4}$/, '');
+---
+<nav class="ev-stack" data-ev-stack aria-label="Jump to an event">
+  <div class="ev-deck" data-deck>
+    {days.map((d, i) => (
+      <div class="ev-day" data-day-label={i} aria-hidden="true">
+        <span class="ev-day-pill">
+          <T en={`Day ${i + 1} · ${shortDate(d.dateLabel)}`} gu={`દિવસ ${i + 1} · ${shortDateGu(d.dateGu)}`} />
+        </span>
+        <span class="ev-day-rule"></span>
+      </div>
+    ))}
+    {events.map((e, i) => (
+      <button
+        type="button"
+        class="ev-chip"
+        data-chip={i}
+        data-day={e.dayIndex}
+        data-target={sectionIds[e.icon]}
+        style={`--tint:${tints[e.icon]}`}
+        tabindex="-1"
+        aria-hidden="true"
+      >
+        <span class="ev-chip-ico" aria-hidden="true">
+          {e.icon === 'mandap' && <Kalash class="h-full w-full" />}
+          {e.icon === 'haldi' && <HaldiBowl class="h-full w-full" />}
+          {e.icon === 'bhojan' && <Thali class="h-full w-full" />}
+          {e.icon === 'jaan' && <JaanCar class="h-full w-full" />}
+          {e.icon === 'hast' && <AgniKund class="h-full w-full" />}
+        </span>
+        <span class="ev-chip-text">
+          <T en={e.name} gu={e.nameGu} class="block truncate font-semibold leading-tight" />
+          <T en={e.time} gu={e.timeGu} class="block truncate text-[0.68rem] leading-tight opacity-80" />
+        </span>
+      </button>
+    ))}
+    <span class="ev-count" data-count aria-hidden="true"></span>
+  </div>
+</nav>
+
+<style>
+  .ev-stack {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    left: max(10px, env(safe-area-inset-left));
+    z-index: 110;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .ev-stack.is-active {
+    visibility: visible;
+  }
+  .ev-deck {
+    position: relative;
+    width: min(56vw, 230px);
+    height: 46px;
+  }
+  .ev-chip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 46px;
+    padding: 0 0.7rem 0 0.35rem;
+    border-radius: 0.9rem;
+    text-align: left;
+    color: #5c0a1b;
+    background: linear-gradient(90deg, var(--tint) 0 4px, #fbf6ec 4px);
+    border: 1.5px solid #e3c9a0;
+    box-shadow: 0 8px 18px -10px rgba(138, 90, 28, 0.55);
+    transform-origin: 30% 50%;
+    visibility: hidden;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .ev-chip.is-stacked {
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .ev-stack:not(.is-active) .ev-chip.is-stacked {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .ev-chip-ico {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 4px;
+    border-radius: 999px;
+    background: #f3e6cf;
+    box-shadow: inset 0 0 0 1.5px #e3c9a0;
+  }
+  .ev-chip-text {
+    min-width: 0;
+    font-size: 0.82rem;
+  }
+  .ev-day {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
+    height: 22px;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .ev-day-pill {
+    flex: none;
+    padding: 0 0.65rem;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 20px;
+    letter-spacing: 0.06em;
+    color: #38040e;
+    background: linear-gradient(135deg, #f6e6b4, #d4af37);
+    border: 1px solid #8a6a1f;
+    box-shadow: 0 2px 6px rgba(138, 90, 28, 0.35);
+  }
+  .ev-day-rule {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, #d4af37, rgba(212, 175, 55, 0));
+  }
+  .ev-count {
+    position: absolute;
+    right: -8px;
+    top: -8px;
+    z-index: 20;
+    display: none;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 22px;
+    text-align: center;
+    color: #38040e;
+    background: linear-gradient(135deg, #f6e6b4, #d4af37);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+  .ev-count.is-on {
+    display: block;
+  }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, scrollToTarget, prefersReducedMotion } from '../../scripts/scroll';
+  import { REVEAL_END } from '../../scripts/parallax';
+
+  const nav = document.querySelector<HTMLElement>('[data-ev-stack]')!;
+  const deck = nav.querySelector<HTMLElement>('[data-deck]')!;
+  const chips = [...nav.querySelectorAll<HTMLButtonElement>('[data-chip]')];
+  const count = nav.querySelector<HTMLElement>('[data-count]')!;
+  const dayLabels = [...nav.querySelectorAll<HTMLElement>('[data-day-label]')];
+  const stacked: number[] = [];
+  let open = false;
+  const dur = prefersReducedMotion ? 0 : 1;
+
+  const ROW = 52;
+  const LABEL = 30;
+  /** Open: chips in event order, with a day label above the first stacked chip of each day. */
+  function openRows() {
+    const chipY = new Map<number, number>();
+    const labelY = new Map<number, number>();
+    let y = 0;
+    [...stacked]
+      .sort((a, b) => a - b)
+      .forEach((i) => {
+        const day = +chips[i].dataset.day!;
+        if (!labelY.has(day)) {
+          labelY.set(day, y);
+          y += LABEL;
+        }
+        chipY.set(i, y);
+        y += ROW;
+      });
+    return { chipY, labelY };
+  }
+
+  /** Collapsed: newest card on top, older ones peeking out below like a little deck. */
+  function slot(i: number) {
+    const depth = stacked.length - 1 - stacked.indexOf(i);
+    if (open) return { x: 0, y: openRows().chipY.get(i)!, rotate: 0, scale: 1, zIndex: 10 + stacked.indexOf(i) };
+    return {
+      x: depth * 3,
+      y: depth * 6,
+      rotate: depth === 0 ? 0 : (depth % 2 ? -3.5 : 3) * Math.min(depth, 2),
+      scale: 1 - Math.min(depth, 3) * 0.045,
+      zIndex: 10 - depth,
+    };
+  }
+
+  function layout(except?: number) {
+    stacked.forEach((i) => {
+      if (i === except) return;
+      const s = slot(i);
+      gsap.to(chips[i], { ...s, duration: 0.45 * dur, ease: 'back.out(1.6)', overwrite: 'auto' });
+    });
+    const { labelY } = openRows();
+    dayLabels.forEach((label) => {
+      const y = open ? labelY.get(+label.dataset.dayLabel!) : undefined;
+      if (y === undefined) {
+        gsap.to(label, { autoAlpha: 0, x: -12, duration: 0.2 * dur, ease: 'power2.in', overwrite: 'auto' });
+        return;
+      }
+      if (gsap.getProperty(label, 'opacity') === 0) gsap.set(label, { y, x: -12 });
+      gsap.to(label, { y, x: 0, autoAlpha: 1, duration: 0.4 * dur, delay: 0.08 * dur, ease: 'power2.out', overwrite: 'auto' });
+    });
+    chips.forEach((c) => {
+      const on = stacked.includes(+c.dataset.chip!);
+      const top = stacked[stacked.length - 1] === +c.dataset.chip!;
+      const reachable = on && (open || top);
+      c.tabIndex = reachable ? 0 : -1;
+      c.setAttribute('aria-hidden', String(!reachable));
+    });
+    count.textContent = `${stacked.length}/${chips.length}`;
+    count.classList.toggle('is-on', stacked.length > 1 && !open);
+  }
+
+  function origin(section: HTMLElement) {
+    const title = section.querySelector<HTMLElement>('[data-ev-title]') ?? section;
+    const r = title.getBoundingClientRect();
+    const x = Math.min(Math.max(r.left + r.width / 2, 40), innerWidth - 40);
+    const y = Math.min(Math.max(r.top + r.height / 2, 80), innerHeight - 60);
+    return { x, y };
+  }
+
+  function add(i: number, section: HTMLElement) {
+    if (stacked.includes(i)) return;
+    stacked.push(i);
+    const chip = chips[i];
+    chip.classList.add('is-stacked');
+    layout(i);
+    const s = slot(i);
+    if (!dur) {
+      gsap.set(chip, s);
+      return;
+    }
+    const from = origin(section);
+    const box = deck.getBoundingClientRect();
+    const dx = from.x - (box.left + chip.offsetWidth * 0.3);
+    const dy = from.y - (box.top + chip.offsetHeight / 2);
+    gsap
+      .timeline()
+      .fromTo(
+        chip,
+        { x: dx, y: dy, scale: 1.5, rotate: -14, opacity: 0, zIndex: 30 },
+        { x: s.x, y: s.y, scale: s.scale, rotate: s.rotate, opacity: 1, duration: 0.95, ease: 'power3.inOut', overwrite: 'auto' },
+      )
+      .set(chip, { zIndex: s.zIndex })
+      .fromTo(deck, { scale: 1 }, { scale: 1.08, duration: 0.14, yoyo: true, repeat: 1, ease: 'power1.out' })
+      .fromTo(count, { scale: 0.4 }, { scale: 1, duration: 0.4, ease: 'back.out(3)' }, '<');
+  }
+
+  function remove(i: number) {
+    const at = stacked.indexOf(i);
+    if (at === -1) return;
+    stacked.splice(at, 1);
+    const chip = chips[i];
+    gsap.to(chip, {
+      y: 120,
+      opacity: 0,
+      rotate: 12,
+      scale: 0.8,
+      duration: 0.5 * dur,
+      ease: 'power2.in',
+      overwrite: 'auto',
+      onComplete: () => {
+        if (!stacked.includes(i)) chip.classList.remove('is-stacked');
+      },
+    });
+    layout();
+  }
+
+  function setOpen(v: boolean) {
+    open = v;
+    nav.classList.toggle('is-open', v);
+    layout();
+  }
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      if (!open && stacked.length > 1) return setOpen(true);
+      setOpen(false);
+      scrollToTarget(`#${chip.dataset.target}`);
+    }),
+  );
+  document.addEventListener('click', (e) => {
+    if (open && !nav.contains(e.target as Node)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (open && e.key === 'Escape') setOpen(false);
+  });
+
+  chips.forEach((chip, i) => {
+    const section = document.getElementById(chip.dataset.target!)!;
+    ScrollTrigger.create({
+      trigger: section,
+      start: REVEAL_END,
+      // measure after the scene pins have added their spacing
+      refreshPriority: -1,
+      onEnter: () => add(i, section),
+      onLeaveBack: () => remove(i),
+    });
+  });
+
+  ScrollTrigger.create({
+    trigger: '#events',
+    start: 'top top',
+    end: 'bottom 25%',
+    refreshPriority: -1,
+    onToggle: (self) => {
+      nav.classList.toggle('is-active', self.isActive);
+      if (!self.isActive) setOpen(false);
+    },
+  });
+</script>

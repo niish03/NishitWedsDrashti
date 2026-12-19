@@ -1,0 +1,62 @@
+---
+interface Props {
+  class?: string;
+  strands?: number;
+  embroidered?: boolean;
+}
+const { class: cls = '', strands = 18, embroidered = false } = Astro.props;
+const W = 1200;
+const step = W / strands;
+const colors = ['#E09F3E', '#F2B33D', '#D9481C', '#E09F3E', '#F6C35B'];
+const items = Array.from({ length: strands }, (_, i) => {
+  const x = step / 2 + i * step;
+  const sag = Math.sin((i / (strands - 1)) * Math.PI) * 26;
+  const len = 3 + ((i * 7) % 3);
+  return { x, y: 20 + sag, len, leaf: i % 2 === 1, color: colors[i % colors.length] };
+});
+const rope = items.map((p, i) => `${i === 0 ? 'M0 20 L' : 'L'}${p.x} ${p.y}`).join(' ') + ` L${W} 20`;
+const uid = `tr-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class={cls} viewBox={`0 0 ${W} 200`} preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`${uid}-leaf`} x1="0" x2="1">
+      <stop offset="0" stop-color="#1F6B2E" />
+      <stop offset="1" stop-color="#3E9A45" />
+    </linearGradient>
+  </defs>
+  {embroidered && (
+    <g>
+      <rect x="0" y="0" width={W} height="34" fill="#5C0A1B" />
+      <path d={`M0 34 ${Array.from({ length: 60 }, (_, i) => `L${i * 20 + 10} 52 L${i * 20 + 20} 34`).join(' ')}`} fill="#5C0A1B" />
+      <path d={`M0 6 H${W} M0 28 H${W}`} stroke="#D4AF37" stroke-width="2" stroke-dasharray="6 4" />
+      {Array.from({ length: 30 }, (_, i) => (
+        <g transform={`translate(${i * 40 + 20} 17)`}>
+          <path d="M0 -8 L8 0 L0 8 L-8 0 Z" fill="#0F5257" stroke="#D4AF37" stroke-width="1" />
+          <circle r="2" fill="#F6E6B4" />
+        </g>
+      ))}
+    </g>
+  )}
+  <path d={rope} fill="none" stroke="#7A4A14" stroke-width="3" />
+  {items.map((p) => (
+    <g transform={`translate(${p.x} ${p.y})`}>
+      {p.leaf ? (
+        <g>
+          <path d="M0 0 C-14 20 -12 46 0 70 C12 46 14 20 0 0 Z" fill={`url(#${uid}-leaf)`} />
+          <path d="M0 4 V66" stroke="#174F22" stroke-width="1.2" />
+        </g>
+      ) : (
+        <g>
+          <line x1="0" y1="0" x2="0" y2={p.len * 22} stroke="#7A4A14" stroke-width="1.5" />
+          {Array.from({ length: p.len }, (_, k) => (
+            <g transform={`translate(0 ${10 + k * 22})`}>
+              <circle r="11" fill={p.color} />
+              <circle r="11" fill="none" stroke="#B5541B" stroke-width="1" stroke-dasharray="3 2" />
+              <circle r="4" fill="#B5541B" />
+            </g>
+          ))}
+        </g>
+      )}
+    </g>
+  ))}
+</svg>

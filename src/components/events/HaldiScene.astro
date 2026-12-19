@@ -1,0 +1,137 @@
+---
+import EventCard from './EventCard.astro';
+import HaldiBowl from '../svg/HaldiBowl.astro';
+import Marigold from '../svg/Marigold.astro';
+import { events } from '../../data/wedding';
+const event = events.find((e) => e.id === 'haldi')!;
+
+// deterministic scatter so SSR output is stable
+const rand = (seed: number) => {
+  const x = Math.sin(seed * 9301 + 49297) * 233280;
+  return x - Math.floor(x);
+};
+const depth = (count: number, seed: number, size: [number, number]) =>
+  Array.from({ length: count }, (_, i) => ({
+    left: rand(seed + i) * 100,
+    top: rand(seed + i * 7) * 100,
+    size: size[0] + rand(seed + i * 3) * (size[1] - size[0]),
+    rot: rand(seed + i * 5) * 360,
+    color: ['#E09F3E', '#F2B33D', '#D9481C', '#F6C35B'][i % 4],
+  }));
+const far = depth(10, 11, [10, 18]);
+const mid = depth(8, 23, [20, 30]);
+const near = depth(6, 37, [34, 50]);
+---
+<section id="ev-haldi" class="ev haldi" aria-label={event.name}>
+  <div class="ev-stage">
+    <div class="layer haldi-base" aria-hidden="true"></div>
+    <div class="layer haldi-warm" data-h="warm" aria-hidden="true"></div>
+
+    <div class="layer z-[1]" aria-hidden="true">
+      <div class="petal-depth opacity-45" data-h="far">
+        {far.map((p) => (
+          <div class="petal" style={`left:${p.left}%;top:${p.top}%;width:${p.size}px;transform:rotate(${p.rot}deg)`}>
+            <Marigold class="w-full" color={p.color} />
+          </div>
+        ))}
+      </div>
+      <div class="petal-depth opacity-80" data-h="mid">
+        {mid.map((p) => (
+          <div class="petal" style={`left:${p.left}%;top:${p.top}%;width:${p.size}px;transform:rotate(${p.rot}deg)`}>
+            <Marigold class="w-full" color={p.color} />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="ev-visual flex items-end justify-center" aria-hidden="true">
+      <svg class="splash" viewBox="0 0 400 300" data-h="splash">
+        <path d="M200 160 C120 60 60 150 100 200 C140 250 60 280 160 260 C220 248 240 300 290 250 C340 200 380 160 320 120 C270 90 300 30 240 60 C210 74 230 120 200 160 Z" fill="#FFD34E" opacity="0.55" />
+        <path d="M200 160 C120 60 60 150 100 200 C140 250 60 280 160 260 C220 248 240 300 290 250 C340 200 380 160 320 120 C270 90 300 30 240 60 C210 74 230 120 200 160 Z" fill="none" stroke="#E09F3E" stroke-width="3" data-h="splash-line" />
+        <circle cx="70" cy="90" r="10" fill="#FFD34E" />
+        <circle cx="350" cy="70" r="7" fill="#FFD34E" />
+        <circle cx="340" cy="270" r="12" fill="#FFD34E" />
+      </svg>
+      <div class="relative z-[2] flex items-end gap-2">
+        <div class="w-[clamp(90px,26vw,150px)]" data-h="bowl"><HaldiBowl class="w-full" /></div>
+        <div class="mb-6 w-[clamp(110px,32vw,190px)]" data-h="bowl"><HaldiBowl class="w-full" /></div>
+        <div class="w-[clamp(80px,22vw,130px)]" data-h="bowl"><HaldiBowl class="w-full" /></div>
+      </div>
+    </div>
+
+    <div class="ev-content [perspective:900px]">
+      <div data-h="card" class="origin-bottom">
+        <EventCard event={event} />
+      </div>
+    </div>
+
+    <div class="layer z-[6]" aria-hidden="true">
+      <div class="petal-depth" data-h="near">
+        {near.map((p) => (
+          <div class="petal" style={`left:${p.left}%;top:${p.top}%;width:${p.size}px;transform:rotate(${p.rot}deg)`}>
+            <Marigold class="w-full drop-shadow-md" color={p.color} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .haldi-base {
+    background: linear-gradient(180deg, #faf4e8 0%, #f8ecc8 100%);
+  }
+  .haldi-warm {
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(255, 224, 130, 0.7), transparent 60%),
+      linear-gradient(180deg, #fbe6ae 0%, #f6d58c 55%, #fbf6ec 100%);
+    opacity: 1;
+  }
+  .petal-depth {
+    position: absolute;
+    inset: -40% 0;
+  }
+  .petal {
+    position: absolute;
+  }
+  .splash {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 115%;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+  @media (max-width: 767px) {
+    .petal-depth[data-h='near'] .petal:nth-child(n + 4) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from '../../scripts/scroll';
+  import { sceneTimeline } from '../../scripts/sceneTimeline';
+
+  const sec = document.getElementById('ev-haldi')!;
+  const h = (k: string) => sec.querySelector<HTMLElement>(`[data-h="${k}"]`)!;
+  const line = sec.querySelector<SVGPathElement>('[data-h="splash-line"]')!;
+  const len = line.getTotalLength();
+  line.style.strokeDasharray = `${len}`;
+
+  sceneTimeline(sec, (tl, { f }) => {
+    tl.from(h('warm'), { opacity: 0, duration: 0.6 }, 0)
+      .fromTo(h('far'), { yPercent: -10 * f }, { yPercent: 10 * f, duration: 1 }, 0)
+      .fromTo(h('mid'), { yPercent: -20 * f }, { yPercent: 20 * f, duration: 1 }, 0)
+      .fromTo(h('near'), { yPercent: -35 * f }, { yPercent: 35 * f, duration: 1 }, 0)
+      .fromTo(sec.querySelectorAll('[data-h="near"] .petal'), { rotate: 0 }, { rotate: 220, duration: 1 }, 0)
+      .from(h('splash'), { scale: 0.2, opacity: 0, transformOrigin: '50% 80%', duration: 0.4, ease: 'power2.out' }, 0.3)
+      .fromTo(line, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.45 }, 0.3)
+      .from(h('card'), { rotateX: 28, y: 40 * f, duration: 0.45, ease: 'power2.out' }, 0.05);
+    sec.querySelectorAll('[data-h="bowl"]').forEach((bowl, i) => {
+      tl.from(bowl, { y: 180 * f, opacity: 0, duration: 0.35, ease: 'back.out(1.5)' }, 0.1 + i * 0.08);
+    });
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.set(line, { strokeDashoffset: 0 });
+</script>

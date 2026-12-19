@@ -1,0 +1,19 @@
+---
+interface Props {
+  class?: string;
+  color?: string;
+}
+const { class: cls = '', color = '#B3122E' } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <g fill="none" stroke={color} stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 14 V86 M14 50 H86" />
+    <path d="M50 14 H80 M86 50 V80 M50 86 H20 M14 50 V20" />
+  </g>
+  <g fill={color}>
+    <circle cx="32" cy="32" r="5" />
+    <circle cx="68" cy="32" r="5" />
+    <circle cx="32" cy="68" r="5" />
+    <circle cx="68" cy="68" r="5" />
+  </g>
+</svg>

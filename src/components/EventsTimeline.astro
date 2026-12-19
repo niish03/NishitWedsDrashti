@@ -1,0 +1,34 @@
+---
+import DayDivider from './events/DayDivider.astro';
+import EventStack from './events/EventStack.astro';
+import MandapMuhuratScene from './events/MandapMuhuratScene.astro';
+import HaldiScene from './events/HaldiScene.astro';
+import SwaruchiBhojanScene from './events/SwaruchiBhojanScene.astro';
+import JaanPrasthanScene from './events/JaanPrasthanScene.astro';
+import HastMelapScene from './events/HastMelapScene.astro';
+import PatolaBorder from './svg/PatolaBorder.astro';
+import T from './T.astro';
+import { days } from '../data/wedding';
+---
+<div id="events" class="bg-ivory">
+  <EventStack />
+  <header class="relative overflow-clip bg-patola px-5 py-4 text-center md:py-6">
+    <!-- header bg stays under the bridge layer; its text sits above it so it is never covered -->
+    <div class="relative z-[3]">
+      <p class="eyebrow text-gold-pale/80" data-reveal><T en="Two days · Five rituals" gu="બે દિવસ · પાંચ પ્રસંગ" guClass="text-sm tracking-normal" /></p>
+      <h2 class="mt-1 text-[clamp(1.6rem,6.5vw,2.4rem)] font-bold leading-tight text-gold-pale" data-reveal>
+        <T en="The Wedding Festivities" gu="શુભ પ્રસંગો" enClass="font-display" guClass="font-gu-fancy gu-flourish gu-glow-dark" />
+      </h2>
+      <div class="mx-auto mt-2 max-w-md"><PatolaBorder class="block" accent="#5C0A1B" /></div>
+    </div>
+  </header>
+
+  <DayDivider day={days[0]} index={0} />
+  <MandapMuhuratScene />
+  <HaldiScene />
+  <SwaruchiBhojanScene />
+
+  <DayDivider day={days[1]} index={1} />
+  <JaanPrasthanScene />
+  <HastMelapScene />
+</div>

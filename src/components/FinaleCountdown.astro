@@ -1,0 +1,171 @@
+---
+import T from './T.astro';
+import { couple } from '../data/wedding';
+
+const units = [
+  { key: 'd', en: 'Days', gu: 'દિવસ' },
+  { key: 'h', en: 'Hours', gu: 'કલાક' },
+  { key: 'm', en: 'Minutes', gu: 'મિનિટ' },
+  { key: 's', en: 'Seconds', gu: 'સેકન્ડ' },
+];
+---
+<section id="countdown" class="finale" aria-labelledby="finale-title" data-target={couple.weddingStart}>
+  <img class="finale-bg" src="/scenes/finale-garden.jpg" alt="" loading="lazy" decoding="async" width="768" height="1376" />
+  <div class="finale-wash" aria-hidden="true"></div>
+
+  <div class="finale-inner">
+    <h2 id="finale-title" class="finale-title" data-reveal>
+      <T en="The countdown to forever begins" gu="હંમેશના સાથની ગણતરી શરૂ" enClass="font-display" guClass="font-gu-fancy text-terracotta-gradient text-[0.9em]" />
+    </h2>
+    <p class="finale-sub" data-reveal>
+      <T
+        en="Every second brings us closer to the day our families become one."
+        gu="દરેક પળ અમને એ શુભ દિવસની નજીક લાવે છે, જ્યારે બે પરિવાર એક થશે."
+      />
+    </p>
+    <span class="finale-divider" aria-hidden="true" data-reveal></span>
+
+    <div class="finale-clock" data-clock data-reveal role="timer" aria-live="off">
+      {units.map((u) => (
+        <div class="finale-unit">
+          <span class="finale-num font-display" data-unit={u.key}>00</span>
+          <span class="finale-label"><T en={u.en} gu={u.gu} enClass="uppercase tracking-[0.18em]" /></span>
+        </div>
+      ))}
+    </div>
+    <p class="finale-done gu font-gu-fancy" data-done hidden>॥ શુભ વિવાહ સંપન્ન ॥</p>
+  </div>
+</section>
+
+<style>
+  .finale {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: max(100svh, 640px);
+    display: flex;
+    justify-content: center;
+    padding: clamp(4.5rem, 12vh, 8rem) 1.25rem 0;
+    background: linear-gradient(180deg, #fbf6ec 0%, #fbebd6 40%);
+  }
+  .finale-bg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: -2;
+    width: 100%;
+    height: 68%;
+    object-fit: cover;
+    object-position: 50% 100%;
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 45%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 45%);
+  }
+  .finale-wash {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, transparent 70%, rgba(251, 235, 214, 0.25) 100%);
+  }
+  @media (min-width: 768px) {
+    .finale-bg {
+      height: 74%;
+    }
+  }
+  .finale-inner {
+    width: 100%;
+    max-width: 640px;
+    text-align: center;
+    color: #5c0a1b;
+  }
+  .finale-title {
+    font-size: clamp(1.9rem, 7.5vw, 3.4rem);
+    line-height: 1.15;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .finale-sub {
+    margin: 0.9rem auto 0;
+    max-width: 34ch;
+    font-size: clamp(0.92rem, 3.6vw, 1.1rem);
+    opacity: 0.85;
+    text-wrap: pretty;
+  }
+  .finale-divider {
+    display: block;
+    width: 64px;
+    height: 2px;
+    margin: 1.4rem auto 1.6rem;
+    background: linear-gradient(90deg, transparent, #b5532a, transparent);
+  }
+  .finale-clock {
+    display: flex;
+    justify-content: center;
+    gap: clamp(1rem, 5vw, 3rem);
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 0.9rem clamp(1rem, 4vw, 1.8rem);
+    border-radius: 1.25rem;
+    background: rgba(251, 246, 236, 0.82);
+    border: 1px solid #e3c9a0;
+    box-shadow: 0 14px 30px -18px rgba(138, 90, 28, 0.45);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .finale-clock[hidden] {
+    display: none;
+  }
+  .finale-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 3.2ch;
+  }
+  .finale-num {
+    font-size: clamp(2.4rem, 11vw, 4.6rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, #d9874f, #b5532a 60%, #8f3a1a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .finale-label {
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    opacity: 0.85;
+  }
+  .finale-done {
+    margin-top: 1rem;
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+    font-weight: 700;
+    color: #b5532a;
+  }
+</style>
+
+<script>
+  const sec = document.getElementById('countdown')!;
+  const target = new Date(sec.dataset.target!).getTime();
+  const nums = Object.fromEntries(
+    [...sec.querySelectorAll<HTMLElement>('[data-unit]')].map((el) => [el.dataset.unit!, el]),
+  );
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  let timer = 0;
+  function tick() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      sec.querySelector<HTMLElement>('[data-clock]')!.hidden = true;
+      sec.querySelector<HTMLElement>('[data-done]')!.hidden = false;
+      window.clearInterval(timer);
+      return;
+    }
+    const s = Math.floor(diff / 1000);
+    nums.d.textContent = String(Math.floor(s / 86400));
+    nums.h.textContent = pad(Math.floor((s % 86400) / 3600));
+    nums.m.textContent = pad(Math.floor((s % 3600) / 60));
+    nums.s.textContent = pad(s % 60);
+  }
+  tick();
+  timer = window.setInterval(tick, 1000);
+</script>

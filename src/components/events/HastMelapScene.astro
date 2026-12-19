@@ -1,0 +1,478 @@
+---
+import EventCard from './EventCard.astro';
+import AgniKund from '../svg/AgniKund.astro';
+import Toran from '../svg/Toran.astro';
+import Marigold from '../svg/Marigold.astro';
+import Diya from '../svg/Diya.astro';
+import Sathiyo from '../svg/Sathiyo.astro';
+import WeddingGroom from '../svg/WeddingGroom.astro';
+import WeddingBride from '../svg/WeddingBride.astro';
+import T from '../T.astro';
+import { events } from '../../data/wedding';
+const event = events.find((e) => e.id === 'hastmelap')!;
+
+const rand = (seed: number) => {
+  const v = Math.sin(seed * 9301 + 49297) * 233280;
+  return v - Math.floor(v);
+};
+
+// Decorative diyas on the front arc around the agni (percent of the visual box).
+const diyas = Array.from({ length: 7 }, (_, i) => {
+  const a = Math.PI - (i / 6) * Math.PI;
+  return { left: 50 + Math.cos(a) * 40, top: 89 + Math.sin(a) * 5 };
+});
+
+// Varmala: marigold, rose and mogra beads on a U.
+const beads = Array.from({ length: 23 }, (_, i) => {
+  const a = Math.PI * (i / 22);
+  const k = i % 4;
+  return { x: 22 - Math.cos(a) * 18, y: 4 + Math.sin(a) * 50, c: ['#E09F3E', '#F6C35B', '#C2183A', '#FBF3E2'][k], r: k === 3 ? 2.8 : 3.8 };
+});
+
+const petals = Array.from({ length: 18 }, (_, i) => ({
+  left: 4 + rand(i + 3) * 92,
+  top: 8 + rand(i * 7 + 1) * 88,
+  size: 9 + rand(i * 3 + 5) * 9,
+  rot: rand(i * 5 + 2) * 360,
+  drift: (rand(i * 11) - 0.5) * 60,
+  mari: i % 3 === 0,
+  color: ['#C2183A', '#E8506A', '#B3122E', '#E09F3E', '#F6C35B'][i % 5],
+}));
+
+const rangoli = Array.from({ length: 16 }, (_, i) => {
+  const a = (i / 16) * Math.PI * 2;
+  return { x: 100 + Math.cos(a) * 84, y: 20 + Math.sin(a) * 15 };
+});
+---
+<section id="ev-hast" class="ev hast" aria-label={event.name}>
+  <div class="ev-stage">
+    <div class="layer hast-bg" aria-hidden="true"></div>
+
+    <div class="ev-visual hast-visual" aria-hidden="true">
+      <div class="cam" data-x="cam">
+        <div class="hast-rays" data-x="rays"></div>
+        <div class="hast-aura" data-x="aura"></div>
+        <div class="hast-floor"></div>
+
+        <svg class="rangoli" data-x="rangoli" viewBox="0 0 200 40" preserveAspectRatio="none">
+          <ellipse cx="100" cy="20" rx="96" ry="18" fill="none" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" />
+          <ellipse cx="100" cy="20" rx="74" ry="13" fill="none" stroke="#E09F3E" stroke-width="2.5" opacity=".55" />
+          <ellipse cx="100" cy="20" rx="58" ry="10" fill="none" stroke="#F6E6B4" stroke-width=".8" stroke-dasharray="3 3" />
+          {rangoli.map((p) => <circle cx={p.x} cy={p.y} r="2.4" fill="#B3122E" />)}
+        </svg>
+
+        <div class="roof" data-x="roof">
+          <svg viewBox="0 0 400 120" preserveAspectRatio="none" class="h-full w-full">
+            <defs>
+              <linearGradient id="hm-roof" x1="0" x2="1">
+                <stop offset="0" stop-color="#B5532A" />
+                <stop offset=".5" stop-color="#D4AF37" />
+                <stop offset="1" stop-color="#B5532A" />
+              </linearGradient>
+            </defs>
+            <path d="M6 116 Q200 -20 394 116 Z" fill="#EBD3AC" stroke="url(#hm-roof)" stroke-width="5" />
+            <path d="M40 112 Q200 16 360 112" fill="none" stroke="url(#hm-roof)" stroke-width="2" stroke-dasharray="3 6" />
+            <circle cx="200" cy="30" r="10" fill="url(#hm-roof)" />
+            <path d="M200 6 L208 20 H192 Z" fill="#D4AF37" />
+          </svg>
+        </div>
+        <div class="toran" data-x="toran"><Toran class="block h-full w-full" strands={10} /></div>
+
+        <div class="figure groom" data-x="groom"><WeddingGroom class="h-full w-full" /></div>
+        <div class="figure bride" data-x="bride"><WeddingBride class="h-full w-full" /></div>
+
+        <div class="pillar left-0" data-x="pillar"><img src="/scenes/sandstone-pillar.webp" alt="" loading="lazy" decoding="async" width="443" height="1298" /></div>
+        <div class="pillar right-0" data-x="pillar"><img src="/scenes/sandstone-pillar.webp" alt="" class="-scale-x-100" loading="lazy" decoding="async" width="443" height="1298" /></div>
+
+        <div class="antarpat" data-x="antarpat">
+          <span class="antarpat-rod"></span>
+          <div class="antarpat-cloth"><Sathiyo class="w-1/2" color="#F6C35B" /></div>
+        </div>
+
+        <div class="agni" data-x="agni"><AgniKund class="w-full" /></div>
+
+        <!-- varmala for the bride is carried by the groom, and vice versa -->
+        <div class="mala mala-b" data-x="mala-b">
+          <div class="mala-arc">
+            <svg viewBox="0 0 44 64" class="h-full w-full overflow-visible">
+              {beads.map((b) => <circle cx={b.x} cy={b.y} r={b.r} fill={b.c} />)}
+              <circle cx="22" cy="58" r="4.2" fill="#C2183A" stroke="#D4AF37" stroke-width="1" />
+            </svg>
+          </div>
+        </div>
+        <div class="mala mala-g" data-x="mala-g">
+          <div class="mala-arc">
+            <svg viewBox="0 0 44 64" class="h-full w-full overflow-visible">
+              {beads.map((b) => <circle cx={b.x} cy={b.y} r={b.r} fill={b.c} />)}
+              <circle cx="22" cy="58" r="4.2" fill="#C2183A" stroke="#D4AF37" stroke-width="1" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- ganthbandhan: her chunri knotted to his dupatta -->
+        <svg class="gath" viewBox="0 0 100 112" preserveAspectRatio="none">
+          <path data-ribbon d="M32 85 C37 96 45 98 50 96 C55 98 63 96 68 85" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" />
+          <path data-ribbon d="M32 85 C37 96 45 98 50 96 C55 98 63 96 68 85" fill="none" stroke="#F6C35B" stroke-width=".45" stroke-linecap="round" />
+          <g data-x="knot">
+            <path d="M49.4 97.6 L48 103 M50.6 97.6 L52 103" stroke="#C8102E" stroke-width=".9" stroke-linecap="round" />
+            <circle cx="48" cy="103.6" r="1.1" fill="#D4AF37" />
+            <circle cx="52" cy="103.6" r=".95" fill="#8A4A14" />
+            <path d="M50 96 c-3.2 -3 -5 1.6 -1.6 2.6 c1.4 .4 1.6 -1 1.6 -2.6 c0 1.6 .2 3 1.6 2.6 c3.4 -1 1.6 -5.6 -1.6 -2.6 Z" fill="#C8102E" stroke="#F6C35B" stroke-width=".4" />
+          </g>
+        </svg>
+
+        {diyas.map((d) => (
+          <div class="phera-diya" data-diya style={`left:${d.left}%;top:${d.top}%`}>
+            <Diya class="w-full" />
+          </div>
+        ))}
+
+        <div class="petals">
+          {petals.map((p) => (
+            <div class="petal" data-petal data-drift={p.drift} data-top={p.top} style={`left:${p.left}%;top:${p.top}%;width:${p.size}px`}>
+              <div style={`transform:rotate(${p.rot}deg)`}>
+                {p.mari ? (
+                  <Marigold class="w-full" color={p.color} />
+                ) : (
+                  <svg viewBox="-10 -10 20 20" class="w-full">
+                    <path d="M0 -8 C6 -8 8 -2 6 3 C4 7 0 9 0 9 C0 9 -4 7 -6 3 C-8 -2 -6 -8 0 -8 Z" fill={p.color} />
+                    <path d="M0 -6 C2 -3 2 3 0 7" stroke="#fff" stroke-opacity=".3" stroke-width="1" fill="none" />
+                  </svg>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="blessing" data-x="blessing">
+          <span class="blessing-glow" data-x="blessing-glow"></span>
+          <p class="blessing-text">
+            <Sathiyo class="blessing-mark" color="#B5532A" />
+            <span class="text-terracotta-gradient shimmer"><T en="Shubh Vivah" gu="શુભ વિવાહ" enClass="font-display" guClass="font-gu-fancy" /></span>
+            <Sathiyo class="blessing-mark" color="#B5532A" />
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev-content">
+      <EventCard event={event} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hast-bg {
+    background: radial-gradient(ellipse at 50% 30%, #fffaf0 0%, #fbf6ec 50%, #f3e6cf 100%);
+  }
+  .hast-visual {
+    aspect-ratio: 1 / 1.12;
+    max-width: min(92vw, 440px, 72svh);
+    overflow: clip;
+  }
+  .cam {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 72%;
+  }
+  .cam > * {
+    position: absolute;
+  }
+  .hast-rays,
+  .hast-aura {
+    left: 50%;
+    top: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hast-rays {
+    width: 150%;
+    margin: -75% 0 0 -75%;
+    background: repeating-conic-gradient(from 0deg, rgba(224, 159, 62, 0.14) 0deg 5deg, transparent 5deg 15deg);
+    -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 60%);
+    mask-image: radial-gradient(circle, #000 12%, transparent 60%);
+  }
+  .hast-aura {
+    width: 120%;
+    margin: -60% 0 0 -60%;
+    background: radial-gradient(circle, rgba(255, 196, 92, 0.45), rgba(224, 159, 62, 0.14) 38%, transparent 66%);
+  }
+  .hast-floor {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6%;
+    background:
+      linear-gradient(90deg, transparent, #d4af37 18%, #b5532a 50%, #d4af37 82%, transparent) top / 100% 2px no-repeat,
+      linear-gradient(90deg, transparent, #e3c9a0 16%, #e3c9a0 84%, transparent);
+  }
+  .rangoli {
+    left: 15%;
+    width: 70%;
+    top: 84%;
+    height: 13%;
+  }
+  .roof {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 17%;
+    z-index: 2;
+  }
+  .toran {
+    top: 15.5%;
+    left: 10%;
+    right: 10%;
+    height: 13%;
+    z-index: 2;
+  }
+  .pillar {
+    top: 15%;
+    bottom: 0;
+    width: 13%;
+    z-index: 3;
+  }
+  .pillar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    filter: drop-shadow(0 8px 12px rgba(138, 90, 28, 0.3));
+  }
+  .figure {
+    bottom: 4%;
+    height: 54%;
+    aspect-ratio: 120 / 240;
+    z-index: 1;
+  }
+  .figure > :global(svg) {
+    display: block;
+  }
+  .groom {
+    left: 12%;
+  }
+  .bride {
+    right: 12%;
+  }
+  .antarpat {
+    left: 37%;
+    width: 26%;
+    top: 40%;
+    height: 46%;
+    z-index: 4;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .antarpat-rod {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: 0;
+    height: 5px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #8a6a1f, #f6e6b4, #8a6a1f);
+  }
+  .antarpat-cloth {
+    position: absolute;
+    inset: 4px 0 0;
+    display: grid;
+    place-items: center;
+    border-radius: 0 0 6px 6px;
+    background:
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 3px, transparent 3px 14px),
+      linear-gradient(180deg, #c8102e, #8e0c22);
+    border-bottom: 6px solid #d4af37;
+  }
+  .agni {
+    left: 36%;
+    width: 28%;
+    bottom: 4%;
+    z-index: 3;
+  }
+  .agni :global(.agni-flames) {
+    animation: flicker 0.9s ease-in-out infinite;
+  }
+  .mala {
+    top: 60.5%;
+    width: 11%;
+    aspect-ratio: 44 / 64;
+    z-index: 4;
+  }
+  .mala-g {
+    left: 21.62%;
+  }
+  .mala-b {
+    left: 67.38%;
+  }
+  .mala-arc {
+    width: 100%;
+    height: 100%;
+  }
+  .gath {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    overflow: visible;
+  }
+  .phera-diya {
+    z-index: 5;
+    width: 8%;
+    margin: -4% 0 0 -4%;
+  }
+  .petals {
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+  }
+  .petal {
+    position: absolute;
+    margin: -6px 0 0 -6px;
+  }
+  .blessing {
+    left: 0;
+    right: 0;
+    top: 29%;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .blessing-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 80%;
+    aspect-ratio: 2.4;
+    margin: -16.6% 0 0 -40%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(246, 195, 91, 0.45), transparent);
+  }
+  .blessing-text {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: clamp(1.5rem, 7.5vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .blessing-text :global(.blessing-mark) {
+    width: 0.6em;
+    flex: none;
+  }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .ev.hast {
+      height: 300svh;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .agni :global(.agni-flames) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from '../../scripts/scroll';
+  import { MQ, type MqConditions } from '../../scripts/parallax';
+
+  const sec = document.getElementById('ev-hast')!;
+  const visual = sec.querySelector<HTMLElement>('.hast-visual')!;
+  const x = (k: string) => sec.querySelector<HTMLElement>(`[data-x="${k}"]`)!;
+  const all = <E extends Element = HTMLElement>(sel: string) => [...sec.querySelectorAll<E>(sel)];
+
+  const groom = x('groom');
+  const bride = x('bride');
+  const malaG = x('mala-g');
+  const malaB = x('mala-b');
+  const ribbons = all<SVGPathElement>('[data-ribbon]');
+  const diyas = all('[data-diya]');
+  const petals = all('[data-petal]');
+  const H = () => visual.clientHeight;
+
+  /** Offset (px) from a garland's resting place on one neck to the giver's inner hand. */
+  const handOffset = (mala: HTMLElement, giver: HTMLElement, hx: number, hy: number) => ({
+    x: () => giver.offsetLeft + giver.offsetWidth * hx - (mala.offsetLeft + mala.offsetWidth / 2),
+    y: () => giver.offsetTop + giver.offsetHeight * hy - (mala.offsetTop + mala.offsetHeight / 2),
+  });
+
+  function build(tl: gsap.core.Timeline) {
+    // 1 · the mandap rises and the agni is lit
+    tl.fromTo(x('rays'), { rotate: 0 }, { rotate: 75, duration: 1 }, 0)
+      .from(x('rays'), { opacity: 0, duration: 0.12 }, 0)
+      .fromTo(x('aura'), { scale: 0.4, opacity: 0.2 }, { scale: 1, opacity: 1, duration: 0.35 }, 0)
+      .from(x('roof'), { yPercent: -110, duration: 0.12, ease: 'power2.out' }, 0)
+      .from(all('[data-x="pillar"]')[0], { yPercent: 100, duration: 0.12, ease: 'power2.out' }, 0)
+      .from(all('[data-x="pillar"]')[1], { yPercent: 100, duration: 0.12, ease: 'power2.out' }, 0.02)
+      .from(x('toran'), { yPercent: -60, opacity: 0, duration: 0.09, ease: 'back.out(1.6)' }, 0.06)
+      .from(x('rangoli'), { scale: 0.2, opacity: 0, duration: 0.1, ease: 'power2.out' }, 0.05)
+      .from(x('agni'), { scale: 0.2, opacity: 0, transformOrigin: '50% 100%', duration: 0.09, ease: 'back.out(1.8)' }, 0.09);
+
+    diyas.forEach((d, i) => {
+      tl.from(d, { opacity: 0, y: 10, duration: 0.05, ease: 'power2.out' }, 0.1 + i * 0.012);
+    });
+
+    // 2 · groom arrives, antarpat is raised, bride arrives behind it, then it is lowered
+    tl.from(groom, { xPercent: -150, duration: 0.15, ease: 'power1.out' }, 0.1)
+      .to(groom.firstElementChild, { y: -5, duration: 0.025, repeat: 5, yoyo: true, ease: 'sine.inOut' }, 0.1)
+      .fromTo(x('antarpat'), { autoAlpha: 0, yPercent: -25 }, { autoAlpha: 1, yPercent: 0, duration: 0.05, ease: 'power2.out' }, 0.2)
+      .from(bride, { xPercent: 150, duration: 0.15, ease: 'power1.out' }, 0.22)
+      .to(bride.firstElementChild, { y: -5, duration: 0.025, repeat: 5, yoyo: true, ease: 'sine.inOut' }, 0.22)
+      .to(x('antarpat'), { yPercent: 110, autoAlpha: 0, duration: 0.08, ease: 'power2.in' }, 0.37);
+
+    // 3 · varmala: each garland arcs from the giver's hand onto the other's neck
+    const malaFlight = (mala: HTMLElement, giver: HTMLElement, hx: number, hy: number, tilt: number, at: number) => {
+      const off = handOffset(mala, giver, hx, hy);
+      tl.from(mala, { x: off.x, y: off.y, rotate: tilt, scale: 0.6, duration: 0.1, ease: 'none' }, at)
+        .from(mala, { opacity: 0, duration: 0.015 }, at)
+        .to(mala.firstElementChild, { y: () => -H() * 0.16, duration: 0.05, ease: 'power2.out' }, at)
+        .to(mala.firstElementChild, { y: 0, duration: 0.05, ease: 'power2.in' }, at + 0.05);
+    };
+    malaFlight(malaB, groom, 89 / 120, 172 / 240, -35, 0.45);
+    malaFlight(malaG, bride, 23.5 / 120, 162 / 240, 35, 0.52);
+
+    // 4 · ganthbandhan: the knot draws itself between them
+    ribbons.forEach((r) => {
+      const len = r.getTotalLength();
+      gsap.set(r, { strokeDasharray: len });
+      tl.fromTo(r, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.1, ease: 'power1.inOut' }, 0.64);
+    });
+    tl.from(x('knot'), { scale: 0, rotate: -120, transformOrigin: '50% 30%', duration: 0.06, ease: 'back.out(2.6)' }, 0.72);
+
+    // 5 · finale: blessing glows in under a shower of petals
+    tl.from(x('blessing'), { opacity: 0, scale: 0.7, y: 12, duration: 0.09, ease: 'back.out(1.6)' }, 0.82)
+      .from(x('blessing-glow'), { scale: 0, duration: 0.1, ease: 'power2.out' }, 0.82)
+      .to(x('aura'), { scale: 1.2, duration: 0.12 }, 0.82);
+    petals.forEach((p, i) => {
+      tl.from(
+        p,
+        {
+          y: () => -(parseFloat(p.dataset.top!) / 100) * H() - 30,
+          x: () => parseFloat(p.dataset.drift!),
+          rotate: i % 2 ? -260 : 260,
+          opacity: 0,
+          duration: 0.14,
+          ease: 'power1.out',
+        },
+        0.79 + (i % 9) * 0.006 + (i > 8 ? 0.018 : 0),
+      );
+    });
+  }
+
+  const mm = gsap.matchMedia();
+  mm.add(MQ, (ctx) => {
+    const { isDesktop, reduce } = ctx.conditions as MqConditions;
+    if (reduce) return;
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: isDesktop
+        ? { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }
+        : { trigger: visual, start: 'top 12%', end: '+=160%', pin: true, pinSpacing: true, scrub: 1, invalidateOnRefresh: true },
+    });
+    build(tl);
+  });
+</script>

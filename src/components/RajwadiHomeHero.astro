@@ -1,0 +1,306 @@
+---
+import Diya from './svg/Diya.astro';
+import Marigold from './svg/Marigold.astro';
+import T from './T.astro';
+import { couple } from '../data/wedding';
+---
+<section id="hero" class="scene hero" aria-labelledby="hero-title" data-hero>
+  <div class="layer hero-sky" data-hero-sky aria-hidden="true"></div>
+
+  <div class="layer hero-scene" data-hero-layer="scene">
+    <div class="hero-img" data-hero-img>
+      <picture>
+        <source media="(min-aspect-ratio: 1/1)" srcset="/scenes/rajwadi-chowk-desktop-cutout.webp" width="1376" height="768" />
+        <img
+          src="/scenes/rajwadi-chowk-mobile-cutout.webp"
+          width="768"
+          height="1376"
+          alt="A decorated haveli courtyard with a maroon banner reading 'Nishit weds Drashti' and an N-heart-D flower rangoli drawn by the family"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+    </div>
+  </div>
+
+  <div class="layer hero-scrim" data-hero-scrim></div>
+  <div class="layer hero-shade" data-hero-shade></div>
+  <div class="layer hero-glow" data-hero-glow></div>
+
+  <canvas class="layer z-[3] h-full w-full" data-hero-canvas aria-hidden="true"></canvas>
+
+  <div class="layer z-[4]" data-hero-layer="props">
+    <div class="hero-prop hero-prop-l" data-prop>
+      <div data-rise="prop"><Diya class="hero-diya w-full" /></div>
+    </div>
+    <div class="hero-prop hero-prop-r" data-prop>
+      <div class="relative" data-rise="prop">
+        <Marigold class="w-full" />
+        <Marigold class="hero-marigold-2" color="#F2B33D" />
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-copy" data-hero-layer="copy">
+    <p class="hero-eyebrow" data-name-rise="1">
+      <T en="Shubh Vivah" gu="॥ શુભ વિવાહ ॥" enClass="tracking-[0.4em] uppercase" />
+    </p>
+    <h1 id="hero-title" class="hero-names">
+      <span class="hero-name" data-name-rise="-1"><T en={couple.groom} gu={couple.groomGuName} enClass="font-royal" guClass="font-gu-fancy" /></span>
+      <span class="hero-weds" data-name-rise="1"><T en="weds" gu="સંગ" enClass="italic" /></span>
+      <span class="hero-name" data-name-rise="-1"><T en={couple.bride} gu={couple.brideGuName} enClass="font-royal" guClass="font-gu-fancy" /></span>
+    </h1>
+  </div>
+
+  <a href="#date-reveal-landed" class="scroll-cue" data-rise="cue" data-hero-cue aria-label="Scroll down">
+    <span class="scroll-cue-pill"><T en="Scroll" gu="આગળ જુઓ" enClass="eyebrow" guClass="text-xs" /></span>
+    <span class="scroll-cue-line"></span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    height: 100svh;
+    min-height: 600px;
+    background: transparent;
+  }
+  /* Warm sunset sky behind the transparent sky cutout; fades out on scroll to reveal the Uttarayan sky. */
+  .hero-sky {
+    z-index: 0;
+    background: linear-gradient(180deg, #d8c3bc 0%, #efc39e 16%, #fcdbb1 32%, #f5efe6 55%);
+    will-change: opacity;
+  }
+  /* Scene origin sits in the open sky above the parapet so scrolling zooms through the sky into the pol. */
+  .hero-scene {
+    z-index: 1;
+    transform-origin: 50% 13%;
+    will-change: transform, opacity;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 49%;
+    will-change: transform;
+  }
+  /* Top-biased so the empty sky (names) survives vertical crops on tablets. */
+  .hero-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  /* Light wash calms the sky behind the maroon names; dark fade only at the floor for the cue. */
+  .hero-scrim {
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(255, 240, 222, 0.3) 0%, rgba(255, 240, 222, 0) 30%),
+      linear-gradient(0deg, rgba(56, 4, 14, 0.45) 0%, rgba(56, 4, 14, 0) 16%);
+  }
+  .hero-shade {
+    z-index: 2;
+    background: #1a0206;
+    opacity: 0;
+  }
+  .hero-glow {
+    z-index: 2;
+    opacity: 0;
+    mix-blend-mode: screen;
+    background: radial-gradient(ellipse 50% 65% at 50% 55%, rgba(255, 238, 196, 0.95), rgba(255, 196, 120, 0.45) 45%, transparent 75%);
+  }
+  .hero-prop {
+    position: absolute;
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 4px);
+    will-change: transform;
+  }
+  .hero-prop-l {
+    left: 3%;
+    width: clamp(46px, 13vw, 96px);
+  }
+  .hero-prop-r {
+    right: 4%;
+    width: clamp(34px, 9vw, 66px);
+  }
+  .hero-diya {
+    filter: drop-shadow(0 0 14px rgba(255, 196, 110, 0.7));
+  }
+  .hero-diya :global(.diya-flame) {
+    animation: flicker 1.6s ease-in-out infinite alternate;
+  }
+  .hero-marigold-2 {
+    position: absolute;
+    left: -62%;
+    bottom: -10%;
+    width: 72%;
+  }
+  /* Sits in the empty sky above the parapet (mobile art: sky ≈ top 28%; desktop: ≈ top 22%). */
+  .hero-copy {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: max(4%, calc(env(safe-area-inset-top) + 14px));
+    /* Below .hero-scene (z 1) but above the sky (same z, earlier in DOM): the names live in the open sky,
+       so the cutout's terrace and walls mask them as they rise from behind the parapet. */
+    z-index: 0;
+    width: min(86vw, 760px);
+    margin-inline: auto;
+    text-align: center;
+    will-change: transform, opacity;
+  }
+  /* Soft cream cartouche: lifts contrast where the sky narrows between the haveli walls. */
+  .hero-copy::before {
+    content: '';
+    position: absolute;
+    inset: -14% -6%;
+    z-index: -1;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 244, 226, 0.72) 0%, rgba(255, 238, 210, 0.45) 55%, transparent 100%);
+  }
+  .hero-eyebrow,
+  .hero-weds {
+    display: block;
+    transform-origin: 50% 100%;
+  }
+  .hero-eyebrow {
+    font-size: clamp(0.8rem, 3.6vw, 1.05rem);
+    font-weight: 600;
+    color: #7a1426;
+    text-shadow: 0 0 6px rgba(255, 244, 226, 0.9);
+    line-height: 1.4;
+  }
+  .hero-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0.15rem;
+    font-size: clamp(2.4rem, 12vw, 3.75rem);
+    line-height: 1.02;
+  }
+  /* Deep maroon on light peach, with a cream edge + thin gold glow so it reads on the walls too. */
+  .hero-name {
+    display: block;
+    transform-origin: 50% 100%;
+    color: var(--color-maroon);
+    font-weight: 700;
+    text-shadow:
+      0 1px 0 rgba(255, 248, 232, 0.95),
+      0 -1px 0 rgba(255, 248, 232, 0.6),
+      0 0 2px rgba(255, 244, 220, 0.9),
+      0 0 10px rgba(212, 175, 55, 0.55),
+      0 3px 14px rgba(92, 10, 27, 0.25);
+  }
+  .hero-weds {
+    font-size: 0.36em;
+    font-weight: 600;
+    color: #8a5a12;
+    letter-spacing: 0.15em;
+    line-height: 1.35;
+    text-shadow: 0 0 6px rgba(255, 244, 226, 0.95);
+  }
+  .scroll-cue {
+    position: absolute;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 50%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transform: translateX(-50%);
+  }
+  .scroll-cue-pill {
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    color: #f6e6b4;
+    background: rgba(56, 4, 14, 0.7);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+  }
+  .scroll-cue-line {
+    width: 1px;
+    height: 26px;
+    background: linear-gradient(#f6e6b4, transparent);
+    animation: cue 1.8s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes cue {
+    0% { transform: scaleY(0); }
+    50% { transform: scaleY(1); }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  @keyframes flicker {
+    from { transform: scale(1, 1); }
+    to { transform: scale(0.92, 1.08); }
+  }
+  /* Desktop art: open sky ~x 25–69% at the top, narrowing to ~x 31–58% at the parapet (y ≈ 24%). */
+  @media (min-aspect-ratio: 1/1) {
+    .hero-scene {
+      transform-origin: 47% 10%;
+    }
+    .hero-img {
+      transform-origin: 46% 44%;
+    }
+    .hero-img img {
+      object-position: 48% 18%;
+    }
+    .hero-copy {
+      top: 3%;
+      left: 26%;
+      right: 34%;
+      width: auto;
+    }
+    .hero-names {
+      font-size: clamp(2.2rem, min(3.4vw, 5.6svh), 3.6rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-cue-line,
+    .hero-diya :global(.diya-flame) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, onHaveliOpen, prefersReducedMotion } from '../scripts/scroll';
+  import { petalCanvas } from '../scripts/particles';
+
+  const hero = document.getElementById('hero')!;
+  const rise = (n: string) => hero.querySelectorAll<HTMLElement>(`[data-rise="${n}"]`);
+
+  petalCanvas(hero.querySelector('[data-hero-canvas]') as HTMLCanvasElement, { desktop: 26, mobile: 12, dust: 0.4 });
+
+  if (!prefersReducedMotion) {
+    // Built paused so the from-states render immediately while the gate still covers the page.
+    const entry = gsap
+      .timeline({ paused: true, defaults: { ease: 'power3.out' } })
+      // The courtyard is seen through the opening palace doors, so it stays sharp and only lightly dimmed.
+      .fromTo(
+        hero.querySelector('[data-hero-img]'),
+        { scale: 1.18, filter: 'brightness(0.85)' },
+        { scale: 1, filter: 'brightness(1)', duration: 2.6, ease: 'power2.out', clearProps: 'filter' },
+        0,
+      )
+      .fromTo(hero.querySelector('[data-hero-shade]'), { opacity: 0.3 }, { opacity: 0, duration: 1.6, ease: 'power1.out' }, 0)
+      .fromTo(hero.querySelector('[data-hero-glow]'), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0)
+      .to(hero.querySelector('[data-hero-glow]'), { opacity: 0, duration: 1.6, ease: 'power1.inOut' }, 0.4)
+      .from(rise('prop'), { yPercent: 80, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'back.out(1.5)' }, 1.8)
+      .from(rise('cue'), { opacity: 0, duration: 0.6 }, 4.0);
+
+    // Every line of the title climbs out from behind the terrace parapet, tilted 20°, then settles upright.
+    hero.querySelectorAll<HTMLElement>('[data-name-rise]').forEach((name, i) => {
+      const at = 2.4 + i * 0.4;
+      const tilt = 20 * Number(name.dataset.nameRise);
+      entry
+        .from(name, { y: () => window.innerHeight * 0.34, duration: 1.8, ease: 'power3.out' }, at)
+        .from(name, { rotate: tilt, duration: 2.3, ease: 'back.out(1.6)' }, at)
+        .from(name, { opacity: 0, duration: 0.3, ease: 'none' }, at);
+    });
+
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      entry.play();
+    };
+    window.addEventListener('haveli:doors', start, { once: true });
+    onHaveliOpen(start);
+  }
+</script>

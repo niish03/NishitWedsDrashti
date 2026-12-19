@@ -1,0 +1,42 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+const uid = `ak-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class={cls} viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id={`${uid}-glow`} cx="50%" cy="55%" r="50%">
+      <stop offset="0" stop-color="#FFB13B" stop-opacity="0.85" />
+      <stop offset="0.6" stop-color="#E0541B" stop-opacity="0.25" />
+      <stop offset="1" stop-color="#E0541B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={`${uid}-f1`} x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#B3122E" />
+      <stop offset="0.45" stop-color="#E0541B" />
+      <stop offset="1" stop-color="#FFB13B" />
+    </linearGradient>
+    <linearGradient id={`${uid}-f2`} x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFB13B" />
+      <stop offset="1" stop-color="#FFF4C2" />
+    </linearGradient>
+    <linearGradient id={`${uid}-b`} x1="0" x2="1">
+      <stop offset="0" stop-color="#6E4E12" />
+      <stop offset="0.5" stop-color="#F6E6B4" />
+      <stop offset="1" stop-color="#6E4E12" />
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="130" r="118" fill={`url(#${uid}-glow)`} class="agni-glow" />
+  <g class="agni-flames" style="transform-origin: 120px 170px">
+    <path d="M120 40 C150 80 170 110 160 150 C154 172 138 178 120 178 C102 178 86 172 80 150 C70 110 90 80 120 40 Z" fill={`url(#${uid}-f1)`} />
+    <path d="M90 90 C104 110 108 130 100 160 C90 150 78 130 90 90 Z" fill={`url(#${uid}-f1)`} opacity="0.9" />
+    <path d="M152 86 C164 116 162 140 142 162 C140 130 144 110 152 86 Z" fill={`url(#${uid}-f1)`} opacity="0.9" />
+    <path d="M120 86 C136 112 142 134 134 156 C130 168 124 172 120 172 C116 172 110 168 106 156 C98 134 104 112 120 86 Z" fill={`url(#${uid}-f2)`} />
+  </g>
+  <!-- havan kund: stepped brass vessel -->
+  <path d="M52 170 H188 L176 188 H64 Z" fill={`url(#${uid}-b)`} />
+  <path d="M64 188 H176 L166 206 H74 Z" fill="#8A6A1F" />
+  <path d="M74 206 H166 L158 222 H82 Z" fill={`url(#${uid}-b)`} />
+  <path d="M60 178 H180" stroke="#5C0A1B" stroke-width="2" opacity="0.6" />
+</svg>

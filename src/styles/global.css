@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #5C0A1B;
+  --color-kumkum: #38040E;
+  --color-brass: #D4AF37;
+  --color-haldi: #E09F3E;
+  --color-gold-pale: #F6E6B4;
+  --color-khadi: #FAF4E8;
+  --color-patola: #0F5257;
+  --color-teak: #4A2511;
+  --color-teak-dark: #2B1408;
+  --color-ivory: #FBF6EC;
+  --color-sand: #F3E6CF;
+  --color-sandstone: #E3C9A0;
+  --color-terracotta: #B5532A;
+
+  --font-royal: "Cinzel Decorative", "Playfair Display", serif;
+  --font-display: "Playfair Display", serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-gujarati: "Noto Serif Gujarati", serif;
+  --font-gu-fancy: "Shrikhand", var(--font-gujarati), serif;
+  --font-deva: "Noto Serif Devanagari", serif;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    background: var(--color-kumkum);
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  html.is-locked,
+  html.is-locked body {
+    overflow: hidden;
+    height: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-khadi);
+    background: var(--color-kumkum);
+    -webkit-font-smoothing: antialiased;
+  }
+  body [lang="gu"],
+  .gu {
+    font-family: var(--font-gujarati);
+    line-height: 1.75;
+  }
+  /* Shrikhand ships a single weight: never fake-bold it. Padding keeps tall matras inside background-clip:text.
+     `body` prefix outranks `body [lang="gu"]` above; utilities (leading-*) still win via the layer. */
+  body .font-gu-fancy {
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    padding-block: 0.12em;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  html[data-lang='en'] .t-gu,
+  html:not([data-lang='en']) .t-en {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .scene {
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+  }
+  .layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .text-brass-gradient {
+    background: linear-gradient(100deg, #8a6a1f 0%, #d4af37 22%, #f6e6b4 45%, #d4af37 62%, #a07c25 80%, #f6e6b4 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shimmer {
+    animation: shimmer 6s linear infinite;
+  }
+  /* ॥ heading ॥ — small danda flourishes; use on short Gujarati display headings only */
+  .gu-flourish::before,
+  .gu-flourish::after {
+    content: '॥';
+    display: inline-block;
+    font-size: 0.55em;
+    vertical-align: 0.3em;
+    opacity: 0.75;
+  }
+  .gu-flourish::before {
+    margin-inline-end: 0.35em;
+  }
+  .gu-flourish::after {
+    margin-inline-start: 0.35em;
+  }
+  /* Warm gold halo for solid-colour Gujarati display text (not for .text-brass-gradient, which is transparent) */
+  .gu-glow-dark {
+    text-shadow: 0 2px 0 rgba(56, 4, 14, 0.55), 0 0 22px rgba(212, 175, 55, 0.35);
+  }
+  .gu-glow-light {
+    text-shadow: 0 2px 0 rgba(212, 175, 55, 0.4);
+  }
+  .card-royal {
+    position: relative;
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, rgba(92, 10, 27, 0.92), rgba(56, 4, 14, 0.96));
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    box-shadow: 0 0 0 4px rgba(56, 4, 14, 0.6), 0 0 0 5px rgba(212, 175, 55, 0.25), 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+  }
+  .card-khadi {
+    position: relative;
+    border-radius: 1.25rem;
+    background: var(--color-khadi);
+    color: var(--color-kumkum);
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    box-shadow: 0 0 0 4px var(--color-khadi), 0 0 0 5px rgba(92, 10, 27, 0.3), 0 20px 50px -24px rgba(56, 4, 14, 0.5);
+  }
+  .card-ivory {
+    position: relative;
+    border-radius: 1.25rem;
+    background: linear-gradient(170deg, #fffcf5, var(--color-ivory));
+    color: var(--color-kumkum);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    box-shadow: 0 0 0 4px rgba(251, 246, 236, 0.9), 0 0 0 5px rgba(227, 201, 160, 0.9), 0 18px 40px -22px rgba(138, 90, 28, 0.45);
+  }
+  .section-light {
+    position: relative;
+    background-color: var(--color-ivory);
+    background-image: radial-gradient(circle, rgba(92, 10, 27, 0.07) 1.6px, transparent 2.2px);
+    background-size: 26px 26px;
+    color: var(--color-kumkum);
+  }
+  .text-terracotta-gradient {
+    background: linear-gradient(100deg, #8f3a1a 0%, #b5532a 30%, #e3a06a 46%, #b5532a 62%, #8f3a1a 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .btn-ghost-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(92, 10, 27, 0.45);
+    color: var(--color-maroon);
+    font-weight: 500;
+  }
+  .bandhani-bg {
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(246, 230, 180, 0.22) 1.6px, transparent 2.4px),
+      radial-gradient(circle at 75% 75%, rgba(246, 230, 180, 0.14) 1.2px, transparent 2px);
+    background-size: 22px 22px;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .btn-brass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--color-kumkum);
+    background: linear-gradient(135deg, #f6e6b4, #d4af37 45%, #e09f3e);
+    box-shadow: 0 8px 24px -10px rgba(212, 175, 55, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-brass:hover {
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    color: var(--color-gold-pale);
+    font-weight: 500;
+  }
+}
+
+/* Event scenes: in-flow on mobile, sticky stage on desktop */
+@layer components {
+  .ev {
+    position: relative;
+    overflow-x: clip;
+  }
+  .ev-stage {
+    position: relative;
+    min-height: 100svh;
+    overflow: clip;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 5rem 1.1rem 4rem;
+  }
+  .ev-content {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 460px;
+  }
+  .ev-visual {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+  }
+  @media (min-width: 768px) {
+    .ev {
+      height: 220svh;
+    }
+    .ev-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 0;
+      flex-direction: row;
+      gap: clamp(2rem, 5vw, 5rem);
+      padding: 2rem clamp(2rem, 6vw, 6rem);
+    }
+    .ev-visual {
+      max-width: 520px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ev {
+      height: auto;
+    }
+    .ev-stage {
+      position: relative;
+      height: auto;
+      min-height: 100svh;
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1) translateY(0); opacity: 1; }
+  25% { transform: scaleY(1.08) translateY(-2px); opacity: 0.92; }
+  50% { transform: scaleY(0.94) translateY(1px); opacity: 1; }
+  75% { transform: scaleY(1.04) translateY(-1px); opacity: 0.88; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: none; }
+}

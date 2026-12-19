@@ -1,0 +1,41 @@
+---
+interface Props {
+  class?: string;
+  flip?: boolean;
+}
+const { class: cls = '', flip = false } = Astro.props;
+const uid = `hp-${Math.random().toString(36).slice(2, 8)}`;
+const bands = [180, 300, 420, 540, 660];
+---
+<svg class={cls} viewBox="0 0 140 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" style={flip ? 'transform: scaleX(-1)' : undefined}>
+  <defs>
+    <linearGradient id={`${uid}-w`} x1="0" x2="1">
+      <stop offset="0" stop-color="#2B1408" />
+      <stop offset="0.35" stop-color="#7A4220" />
+      <stop offset="0.55" stop-color="#5A2E13" />
+      <stop offset="1" stop-color="#2B1408" />
+    </linearGradient>
+    <linearGradient id={`${uid}-b`} x1="0" x2="1">
+      <stop offset="0" stop-color="#6E4E12" />
+      <stop offset="0.5" stop-color="#F6E6B4" />
+      <stop offset="1" stop-color="#8A6A1F" />
+    </linearGradient>
+  </defs>
+  <!-- capital / bracket -->
+  <path d="M0 0 H140 V40 Q140 70 110 80 Q140 100 130 130 H10 Q0 100 30 80 Q0 70 0 40 Z" fill={`url(#${uid}-w)`} />
+  <path d="M10 44 H130" stroke={`url(#${uid}-b)`} stroke-width="4" />
+  <path d="M30 80 Q70 100 110 80" stroke={`url(#${uid}-b)`} stroke-width="2.5" fill="none" />
+  <!-- shaft -->
+  <rect x="34" y="130" width="72" height="650" fill={`url(#${uid}-w)`} />
+  <path d="M52 140 V770 M70 140 V770 M88 140 V770" stroke="#1a0b04" stroke-width="2" opacity="0.6" />
+  {bands.map((y) => (
+    <g>
+      <rect x="28" y={y} width="84" height="16" rx="4" fill={`url(#${uid}-b)`} />
+      <path d={`M40 ${y + 26} Q70 ${y + 50} 100 ${y + 26}`} stroke={`url(#${uid}-b)`} stroke-width="2" fill="none" opacity="0.7" />
+    </g>
+  ))}
+  <!-- kumbha (pot) base -->
+  <path d="M34 780 Q4 810 24 850 H116 Q136 810 106 780 Z" fill={`url(#${uid}-w)`} />
+  <rect x="14" y="850" width="112" height="22" fill={`url(#${uid}-b)`} />
+  <rect x="4" y="872" width="132" height="28" fill={`url(#${uid}-w)`} />
+</svg>

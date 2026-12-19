@@ -1,0 +1,34 @@
+---
+import Toran from './svg/Toran.astro';
+import PatolaBorder from './svg/PatolaBorder.astro';
+import T from './T.astro';
+import { couple, nimantrak, firms } from '../data/wedding';
+---
+<footer class="section-light relative overflow-clip text-center">
+  <Toran class="block h-[clamp(80px,16vw,140px)] w-full" strands={14} />
+  <div class="mx-auto max-w-3xl px-5 pb-12 pt-4">
+    <p class="text-[clamp(1.6rem,7vw,2.4rem)] font-bold text-terracotta-gradient shimmer" data-reveal>
+      <T en={nimantrak.closingEn} gu={nimantrak.closingGu} enClass="font-display" />
+    </p>
+
+    <div class="mt-8" data-reveal>
+      <p class="eyebrow text-terracotta"><T en={nimantrak.titleEn} gu={nimantrak.titleGu} guClass="text-sm tracking-normal" /></p>
+      {nimantrak.names.map((n) => <p class="mt-1 text-lg text-maroon"><T en={n.en} gu={n.gu} enClass="font-serif text-xl" /></p>)}
+      <p class="mt-2 text-sm text-kumkum/75"><T en={nimantrak.addressEn} gu={nimantrak.addressGu} /></p>
+      <a href={`tel:+91${nimantrak.phoneDisplay.replace(/\s/g, '')}`} class="btn-ghost-light mt-4 text-sm">
+        <T en="Call" gu="મો." /> {nimantrak.phoneDisplay}
+      </a>
+    </div>
+
+    <PatolaBorder class="my-8 block" color="#B5532A" accent="#D4AF37" />
+
+    <div data-reveal>
+      <p class="text-lg font-semibold text-maroon"><T en="Firms" gu="ફર્મ" enClass="font-display" /></p>
+      <ul class="mt-2 grid gap-1 text-sm text-kumkum/75 sm:grid-cols-2">
+        {firms.map((f) => <li><T en={f.en} gu={f.gu} /></li>)}
+      </ul>
+    </div>
+
+    <p class="mt-10 font-royal text-2xl text-terracotta-gradient">{couple.groom} &amp; {couple.bride}</p>
+  </div>
+</footer>

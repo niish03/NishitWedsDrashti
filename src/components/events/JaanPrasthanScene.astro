@@ -6,9 +6,8 @@ import Dhol from '../svg/Dhol.astro';
 import Shehnai from '../svg/Shehnai.astro';
 import Marigold from '../svg/Marigold.astro';
 import T from '../T.astro';
-import { events, utara, venueById, venueLink } from '../../data/wedding';
+import { events } from '../../data/wedding';
 const event = events.find((e) => e.id === 'jaan')!;
-const utaraVenue = venueById(utara.venueId);
 
 // Countryside props, positioned in % of the middle (countryside) segment of the road track.
 const trees = [3, 11, 19, 30, 37, 49, 58, 66, 79, 88, 96].map((left, i) => ({ left, h: 52 + ((i * 37) % 30), dark: i % 2 === 0 }));
@@ -127,12 +126,6 @@ const milestones = [
         </svg>
       </div>
 
-      <div class="card-ivory utara-card" data-j="utara">
-        <p class="eyebrow text-terracotta"><T en={utara.title} gu={utara.titleGu} guClass="text-sm tracking-normal" /></p>
-        <p class="mt-1 text-2xl font-bold text-maroon"><T en={utaraVenue.name} gu={utaraVenue.nameGu} enClass="font-display" guClass="font-gu-fancy gu-glow-light text-[0.9em]" /></p>
-        <p class="text-sm opacity-80"><T en={utaraVenue.address} gu={utaraVenue.addressGu} /></p>
-        <a class="btn-ghost-light mt-3 text-sm" href={venueLink(utaraVenue)} target="_blank" rel="noopener"><T en="Directions" gu="રસ્તો જુઓ" /></a>
-      </div>
     </div>
   </div>
 </section>
@@ -336,10 +329,6 @@ const milestones = [
     padding: 1rem 1.25rem;
     text-align: center;
   }
-  .utara-card {
-    padding: 1.25rem;
-    text-align: center;
-  }
   @keyframes bounce {
     0%, 100% { transform: translateY(0) rotate(-3deg); }
     50% { transform: translateY(-8px) rotate(3deg); }
@@ -425,8 +414,7 @@ const milestones = [
       .fromTo(j('petals'), { yPercent: -40 }, { yPercent: 40, duration: 1 }, 0)
       .fromTo(route, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1, ease: 'power1.inOut' }, 0)
       .from(j('route'), { opacity: 0, y: 30, duration: 0.12 }, 0)
-      .from(j('pin'), { scale: 0, transformOrigin: '50% 100%', duration: 0.08, ease: 'back.out(3)' }, 0.95)
-      .from(j('utara'), { opacity: 0, y: 40, scale: 0.94, duration: 0.1, ease: 'back.out(1.6)' }, 0.92);
+      .from(j('pin'), { scale: 0, transformOrigin: '50% 100%', duration: 0.08, ease: 'back.out(3)' }, 0.95);
   }, { mobilePin: scene });
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

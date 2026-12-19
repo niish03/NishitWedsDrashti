@@ -11,25 +11,6 @@ const { event, class: cls = '' } = Astro.props;
 const day = days[event.dayIndex];
 const venue = venueById(event.venueId);
 
-const toIcs = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-const start = new Date(event.start);
-const end = new Date(start.getTime() + event.durationMinutes * 60000);
-const ics = [
-  'BEGIN:VCALENDAR',
-  'VERSION:2.0',
-  'PRODID:-//Nishit weds Drashti//EN',
-  'BEGIN:VEVENT',
-  `UID:${event.id}-nishit-drashti-2027`,
-  `DTSTAMP:${toIcs(new Date('2026-12-01T00:00:00Z'))}`,
-  `DTSTART:${toIcs(start)}`,
-  `DTEND:${toIcs(end)}`,
-  `SUMMARY:${event.name} · Nishit weds Drashti`,
-  `LOCATION:${venue.name}, ${venue.address}`,
-  `DESCRIPTION:${event.blurb}`,
-  'END:VEVENT',
-  'END:VCALENDAR',
-].join('\r\n');
-const icsHref = `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`;
 ---
 <article class:list={['ev-card card-ivory', cls]} data-ev-card>
   <p class="eyebrow text-terracotta">
@@ -63,7 +44,6 @@ const icsHref = `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`;
 
   <div class="mt-5 flex flex-wrap gap-2">
     <a class="btn-brass text-sm" href={venueLink(venue)} target="_blank" rel="noopener"><T en="Directions" gu="રસ્તો જુઓ" /></a>
-    <a class="btn-ghost-light text-sm" href={icsHref} download={`${event.id}-nishit-drashti.ics`}><T en="Add to Calendar" gu="કેલેન્ડરમાં ઉમેરો" /></a>
   </div>
 </article>
 

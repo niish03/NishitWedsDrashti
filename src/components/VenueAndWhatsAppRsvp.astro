@@ -84,19 +84,6 @@ const mapVenues = [
     </div>
 
     <form class="card-ivory mx-auto mt-8 max-w-xl p-5 text-left md:p-8" data-rsvp novalidate data-reveal>
-      <label class="field">
-        <span><T en="Your name" gu="આપનું નામ" /></span>
-        <input
-          name="name"
-          type="text"
-          autocomplete="name"
-          required
-          placeholder="ઉદા. રમેશભાઈ પટેલ"
-          data-ph-en="e.g. Rameshbhai Patel"
-          data-ph-gu="ઉદા. રમેશભાઈ પટેલ"
-        />
-      </label>
-
       <fieldset class="field">
         <legend><T en="Events you'll attend" gu="આપ કયા પ્રસંગોમાં પધારશો?" /></legend>
         <div class="grid gap-2 sm:grid-cols-2">
@@ -379,13 +366,11 @@ const mapVenues = [
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    const name = String(data.get('name') || '').trim();
     const chosen = data.getAll('events').map(String);
     const count = Math.min(20, Math.max(1, parseInt(String(data.get('guests'))) || 1));
     const note = String(data.get('note') || '').trim();
 
     const problems = [];
-    if (!name) problems.push(tr('your name', 'આપનું નામ'));
     if (!chosen.length) problems.push(tr('at least one event', 'ઓછામાં ઓછો એક પ્રસંગ'));
     if (problems.length) {
       err.textContent = tr(`Please add ${problems.join(', ')}.`, `કૃપા કરી ${problems.join(', ')} ઉમેરો.`);
@@ -395,11 +380,10 @@ const mapVenues = [
     err.classList.add('hidden');
 
     const msg = [
-      '🙏 જય શ્રી કૃષ્ણ! Jai Shree Krishna!',
+      '🙏 જય શ્રી સ્વામિનારાયણ! Jai Shree Swaminarayan!',
       '',
       '*RSVP — Nishit weds Drashti* 💍',
       '',
-      `👤 Name: ${name}`,
       `👥 Guests: ${count}`,
       `📅 Attending:`,
       ...chosen.map((c) => `   • ${c}`),

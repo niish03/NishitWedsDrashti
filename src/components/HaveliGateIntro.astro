@@ -5,7 +5,7 @@ import { assetUrl } from '../utils/base';
 
 const royalDoorUrl = assetUrl('/scenes/royal-door.webp');
 ---
-<div id="haveli-gate" class="gate" role="dialog" aria-label="Palace entrance — press the bell to open">
+<div id="haveli-gate" class="gate" role="dialog" aria-label="Palace entrance — tap the bell to open">
   <div class="gate-stage" data-stage>
     <div class="doorway">
       <div class="court-light" data-court-light></div>
@@ -43,6 +43,20 @@ const royalDoorUrl = assetUrl('/scenes/royal-door.webp');
         <img src={assetUrl('/scenes/haveli-bell.webp')} alt="" class="bell-img" draggable="false" />
       </button>
     </div>
+
+    <div class="gate-bottom" data-bell-prompt>
+      <span class="prompt-ring" aria-hidden="true"></span>
+      <div class="bell-prompt" aria-hidden="true">
+        <svg viewBox="0 0 48 48" class="tap-hand">
+          <path d="M17 24V10a4 4 0 0 1 8 0v11-7a4 4 0 0 1 8 0v8-5a4 4 0 0 1 8 0v10c0 10-6 17-16 17-7 0-11-3-15-8l-6-8a4 4 0 0 1 6-5l7 7" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M21 8v13M29 15v9M37 18v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <p class="bell-prompt-copy">
+          <T en="Press the bell" gu="ઘંટ દબાવો" enClass="font-display italic" class="block" />
+          <T en="to open the palace doors" gu="મહેલના દરવાજા ખોલવા" enClass="tracking-[0.16em] uppercase" class="block text-[0.55em] opacity-85" />
+        </p>
+      </div>
+    </div>
   </div>
 
   <canvas class="gate-dust" data-gate-dust aria-hidden="true"></canvas>
@@ -54,13 +68,6 @@ const royalDoorUrl = assetUrl('/scenes/royal-door.webp');
     </p>
   </header>
 
-  <div class="gate-bottom" data-bell-prompt>
-    <span class="prompt-ring" aria-hidden="true"></span>
-    <p class="bell-prompt">
-      <T en="Press the bell" gu="ઘંટ દબાવો" enClass="font-display italic" class="block" />
-      <T en="to open the palace doors" gu="મહેલના દરવાજા ખોલવા" enClass="tracking-[0.22em] uppercase" class="block text-[0.6em] opacity-85" />
-    </p>
-  </div>
 </div>
 
 <audio id="welcome-song" src={assetUrl('/audio/welcome-song.mp3')} preload="auto"></audio>
@@ -284,15 +291,27 @@ const royalDoorUrl = assetUrl('/scenes/royal-door.webp');
   }
   .bell-prompt {
     position: relative;
-    padding: 0.6rem 1.4rem 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 1rem 0.6rem 0.75rem;
     border-radius: 999px;
-    text-align: center;
-    white-space: nowrap;
     color: #f6e6b4;
-    font-size: clamp(1.05rem, 4.2vw, 1.3rem);
     background: linear-gradient(180deg, rgba(92, 10, 27, 0.92), rgba(56, 4, 14, 0.95));
     border: 1px solid rgba(212, 175, 55, 0.7);
     box-shadow: 0 0 0 3px rgba(56, 4, 14, 0.7), 0 0 0 4px rgba(212, 175, 55, 0.35), 0 10px 30px rgba(0, 0, 0, 0.55);
+  }
+  .tap-hand {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    animation: hand-tap 1.6s ease-in-out infinite;
+  }
+  .bell-prompt-copy {
+    text-align: left;
+    white-space: nowrap;
+    font-size: clamp(0.95rem, 2.3vw, 1.15rem);
+    line-height: 1.25;
   }
   .prompt-ring {
     position: absolute;
@@ -326,12 +345,17 @@ const royalDoorUrl = assetUrl('/scenes/royal-door.webp');
     40% { opacity: 1; transform: scale(1.06); }
     70% { opacity: 0.7; transform: scale(0.97); }
   }
+  @keyframes hand-tap {
+    0%, 100% { transform: translateY(-3px) rotate(-5deg); }
+    45% { transform: translateY(5px) rotate(2deg) scale(0.94); }
+    55% { transform: translateY(5px) rotate(2deg) scale(0.94); }
+  }
   @keyframes ring {
     0% { opacity: 0.9; transform: scale(1); }
     100% { opacity: 0; transform: scale(1.18, 1.5); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .diya-glow, .prompt-ring { animation: none; }
+    .diya-glow, .prompt-ring, .tap-hand { animation: none; }
   }
 </style>
 

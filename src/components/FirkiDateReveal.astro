@@ -92,6 +92,11 @@ const burst = Array.from({ length: 14 }, (_, i) => {
   <div class="firki-dock" data-firki-dock>
     <button type="button" class="firki-btn" data-firki-btn>
       <span class="firki-ring" aria-hidden="true"></span>
+      <span class="firki-hand-guide" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M17 24V10a4 4 0 0 1 8 0v11-7a4 4 0 0 1 8 0v8-5a4 4 0 0 1 8 0v10c0 10-6 17-16 17-7 0-11-3-15-8l-6-8a4 4 0 0 1 6-5l7 7" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
       <svg viewBox="0 0 140 120" class="firki-svg" aria-hidden="true">
         <rect x="2" y="56" width="136" height="8" rx="4" fill="#8A5A2B" />
         <rect x="0" y="54" width="22" height="12" rx="6" fill="#B3122E" />
@@ -312,7 +317,22 @@ const burst = Array.from({ length: 14 }, (_, i) => {
     border: 2px solid rgba(179, 18, 46, 0.55);
     animation: ring 1.8s ease-out infinite;
   }
+  .firki-hand-guide {
+    position: absolute;
+    right: -16%;
+    bottom: -12%;
+    z-index: 2;
+    width: clamp(42px, 13vw, 58px);
+    color: #f6e6b4;
+    filter: drop-shadow(0 3px 3px rgba(56, 4, 14, 0.8));
+    animation: firki-hand-tap 1.6s ease-in-out infinite;
+  }
+  .firki-hand-guide svg {
+    display: block;
+    width: 100%;
+  }
   .firki.is-revealed .firki-ring,
+  .firki.is-revealed .firki-hand-guide,
   .firki.is-revealed .hint-before,
   .firki:not(.is-revealed) .hint-after {
     display: none;
@@ -339,10 +359,15 @@ const burst = Array.from({ length: 14 }, (_, i) => {
     0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.9; }
     100% { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
   }
+  @keyframes firki-hand-tap {
+    0%, 100% { transform: translateY(-4px) rotate(-6deg); }
+    45%, 55% { transform: translateY(5px) rotate(2deg) scale(0.94); }
+  }
   @media (prefers-reduced-motion: reduce) {
     .veil-img,
     .kite-inner,
-    .firki-ring {
+    .firki-ring,
+    .firki-hand-guide {
       animation: none;
     }
   }

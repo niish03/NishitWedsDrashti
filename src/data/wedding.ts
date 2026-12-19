@@ -91,8 +91,8 @@ export const invitationEn = [
   'Dear',
   'With joy in our hearts and auspicious Ashopalav leaves adorning our doorstep, we are delighted to invite you.',
   'By the boundless grace of Shree Swaminarayan Bhagwan, the son of Smt. Nirmalaben & Shri Narendrakumar Popatbhai Patel (Methaniya) of Manipura (now Ahmedabad)',
-  'Chi. Nishit',
-  'Chi. Drashti',
+  'Nishit',
+  'Drashti',
   'beloved daughter of Smt. Jignaben & Shri Nitinbhai Jayantibhai Patel (Mokhat) of Unjha, will be united in the sacred bond under the auspicious mandap, before Agnidev, on Tuesday, 26 January 2027 (Samvat 2083, Posh Vad 5).',
   'On this sweet occasion, your presence and heartfelt blessings for the newly-weds will be the pride of our family.',
 ];
@@ -145,16 +145,6 @@ export const venues: Venue[] = [
     city: 'Ahmedabad',
     mapUrl: 'https://maps.app.goo.gl/9qjpUex28S4yC59QA',
     query: 'Palkhi Party Plot, Jashodanagar, Ahmedabad',
-  },
-  {
-    id: 'utara',
-    name: 'Umiya Yatri Bhavan',
-    nameGu: 'ઉમિયા યાત્રી ભવન',
-    address: 'Unjha, Mehsana',
-    addressGu: 'ઊંઝા',
-    city: 'Unjha',
-    mapUrl: 'https://maps.app.goo.gl/CPZ9r69jT9kxTGzi8',
-    query: 'Umiya Yatri Bhavan, Unjha',
   },
   {
     id: 'namen',
@@ -276,12 +266,6 @@ export const events: WeddingEvent[] = [
   },
 ];
 
-export const utara = {
-  titleGu: 'ઉતારા સ્થળ',
-  title: 'Utara (Stay)',
-  venueId: 'utara',
-};
-
 export const gallery = [
   { src: '/gallery/1.png', alt: 'Nishit', h: 'tall' },
   { src: '/gallery/2.png', alt: 'Engagement memories', h: 'short' },
@@ -290,6 +274,6 @@ export const gallery = [
 ] as const;
 
 export const loveStory = {
-  en: 'It all began on the lawns of CHARUSAT, beneath the shade of the old water tank. What started as a simple friendship blossomed into seven beautiful years of love, laughter and countless memories. From Ahmedabad’s lively pols to the sacred lanes of Unjha, two families, two hearts and one timeless story came together. With the blessings of Maa Umiya and our elders, Nishit and Drashti are ready to begin their forever.',
-  gu: 'ચારુસેટની લીલીછમ લોન પર, જૂની પાણીની ટાંકીની છાંયે શરૂ થઈ હતી એક નાનકડી ઓળખાણ... મિત્રતાથી શરૂ થયેલી આ સફર, સાત વર્ષના પ્રેમ, હાસ્ય અને અણમોલ યાદોમાં ખીલી ઊઠી. અમદાવાદની જીવંત પોળોથી લઈને ઊંઝાની પવિત્ર ગલીઓ સુધી, બે પરિવાર, બે હૈયાં અને એક અવિસ્મરણીય પ્રેમકહાની એક થઈ. મા ઉમિયા અને વડીલોના આશીર્વાદ સાથે, નિશિત અને દ્રષ્ટિ હવે જીવનભરની સંગાથની નવી સફર શરૂ કરવા જઈ રહ્યાં છે.',
+  en: 'It all began on the lawns of CHARUSAT, What started as a simple friendship blossomed into seven beautiful years of love, laughter and countless memories. From Ahmedabad’s lively pols to the sacred lanes of Unjha, two families, two hearts and one timeless story came together. With the blessings of Maa Umiya and our elders, Nishit and Drashti are ready to begin their forever.',
+  gu: 'ચારુસેટની લીલીછમ લોન પર, શરૂ થઈ હતી એક નાનકડી ઓળખાણ... મિત્રતાથી શરૂ થયેલી આ સફર, સાત વર્ષના પ્રેમ, હાસ્ય અને અણમોલ યાદોમાં ખીલી ઊઠી. અમદાવાદની જીવંત પોળોથી લઈને ઊંઝાની પવિત્ર ગલીઓ સુધી, બે પરિવાર, બે હૈયાં અને એક અવિસ્મરણીય પ્રેમકહાની એક થઈ. મા ઉમિયા અને વડીલોના આશીર્વાદ સાથે, નિશિત અને દ્રષ્ટિ હવે જીવનભરની સંગાથની નવી સફર શરૂ કરવા જઈ રહ્યાં છે.',
 };

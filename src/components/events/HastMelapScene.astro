@@ -481,7 +481,7 @@ const rangoli = Array.from({ length: 16 }, (_, i) => {
     let autoScrolling = false;
     const gate = ScrollTrigger.create({
       trigger: sec,
-      start: 'top top',
+      start: 'top 40%',
       end: 'bottom top',
       onToggle: (self) => {
         gateActive = self.isActive;

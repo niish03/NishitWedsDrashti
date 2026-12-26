@@ -472,8 +472,8 @@ const rangoli = Array.from({ length: 16 }, (_, i) => {
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: isDesktop
-        ? { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }
-        : { trigger: visual, start: 'top 12%', end: '+=160%', pin: true, pinSpacing: true, scrub: 1, invalidateOnRefresh: true },
+        ? { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 1.5, invalidateOnRefresh: true }
+        : { trigger: visual, start: 'top 12%', end: '+=160%', pin: true, pinSpacing: true, scrub: 1.5, invalidateOnRefresh: true },
     });
     build(tl);
 

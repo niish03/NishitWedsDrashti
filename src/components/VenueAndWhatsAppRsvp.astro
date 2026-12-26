@@ -71,6 +71,7 @@ const mapVenues = [
       ))}
     </div>
 
+    <!--
     <form class="card-ivory mx-auto mt-8 max-w-xl p-5 text-left md:p-8" data-rsvp novalidate data-reveal>
       <fieldset class="field">
         <legend><T en="Events you'll attend" gu="આપ કયા પ્રસંગોમાં પધારશો?" /></legend>
@@ -114,6 +115,7 @@ const mapVenues = [
         <T en="Opens WhatsApp with your RSVP ready to send to the Methaniya family." gu="આપનો જવાબ મેથાણીયા પરિવારને મોકલવા વોટ્સએપ ખુલશે." />
       </p>
     </form>
+    -->
   </div>
 </section>
 
@@ -340,6 +342,7 @@ const mapVenues = [
     }),
   );
 
+  /*
   // WhatsApp RSVP
   const form = document.querySelector<HTMLFormElement>('[data-rsvp]')!;
   const err = form.querySelector<HTMLElement>('[data-rsvp-error]')!;
@@ -354,17 +357,9 @@ const mapVenues = [
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    const chosen = data.getAll('events').map(String);
     const count = Math.min(20, Math.max(1, parseInt(String(data.get('guests'))) || 1));
     const note = String(data.get('note') || '').trim();
 
-    const problems = [];
-    if (!chosen.length) problems.push(tr('at least one event', 'ઓછામાં ઓછો એક પ્રસંગ'));
-    if (problems.length) {
-      err.textContent = tr(`Please add ${problems.join(', ')}.`, `કૃપા કરી ${problems.join(', ')} ઉમેરો.`);
-      err.classList.remove('hidden');
-      return;
-    }
     err.classList.add('hidden');
 
     const msg = [
@@ -373,8 +368,6 @@ const mapVenues = [
       '*RSVP — Nishit weds Drashti* 💍',
       '',
       `👥 Guests: ${count}`,
-      `📅 Attending:`,
-      ...chosen.map((c) => `   • ${c}`),
       ...(note ? ['', `💌 Message: ${note}`] : []),
       '',
       'Looking forward to the celebrations! 🌼',
@@ -382,4 +375,5 @@ const mapVenues = [
 
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });
+  */
 </script>

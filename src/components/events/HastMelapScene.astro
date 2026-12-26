@@ -378,7 +378,7 @@ const rangoli = Array.from({ length: 16 }, (_, i) => {
 </style>
 
 <script>
-  import { gsap } from '../../scripts/scroll';
+  import { gsap, ScrollTrigger, scrollToPosition } from '../../scripts/scroll';
   import { MQ, type MqConditions } from '../../scripts/parallax';
 
   const sec = document.getElementById('ev-hast')!;
@@ -394,6 +394,7 @@ const rangoli = Array.from({ length: 16 }, (_, i) => {
   const diyas = all('[data-diya]');
   const petals = all('[data-petal]');
   const H = () => visual.clientHeight;
+  let hasAutoPlayed = false;
 
   /** Offset (px) from a garland's resting place on one neck to the giver's inner hand. */
   const handOffset = (mala: HTMLElement, giver: HTMLElement, hx: number, hy: number) => ({
@@ -475,5 +476,45 @@ const rangoli = Array.from({ length: 16 }, (_, i) => {
         : { trigger: visual, start: 'top 12%', end: '+=160%', pin: true, pinSpacing: true, scrub: 1, invalidateOnRefresh: true },
     });
     build(tl);
+
+    let gateActive = false;
+    let autoScrolling = false;
+    const gate = ScrollTrigger.create({
+      trigger: sec,
+      start: 'top top',
+      end: 'bottom top',
+      onToggle: (self) => {
+        gateActive = self.isActive;
+      },
+    });
+
+    const playOnce = () => {
+      if (hasAutoPlayed || autoScrolling || !gateActive) return;
+      const end = tl.scrollTrigger?.end;
+      if (typeof end !== 'number') return;
+
+      hasAutoPlayed = true;
+      autoScrolling = true;
+      scrollToPosition(
+        end,
+        () => {
+          autoScrolling = false;
+        },
+        5.5,
+      );
+    };
+    const onWheel = (event: WheelEvent) => {
+      if (event.deltaY > 0) playOnce();
+    };
+    const onTouchMove = () => playOnce();
+
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+
+    return () => {
+      gate.kill();
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchmove', onTouchMove);
+    };
   });
 </script>

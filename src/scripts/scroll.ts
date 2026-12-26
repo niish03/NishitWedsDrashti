@@ -56,3 +56,13 @@ export function scrollToTarget(target: string | HTMLElement) {
   if (lenis) lenis.scrollTo(target, { offset: -10, duration: 1.6 });
   else (typeof target === 'string' ? document.querySelector(target) : target)?.scrollIntoView({ behavior: 'smooth' });
 }
+
+export function scrollToPosition(position: number, onComplete: () => void, duration = 1.6) {
+  if (lenis) {
+    lenis.scrollTo(position, { duration, lock: true, onComplete });
+    return;
+  }
+
+  window.scrollTo({ top: position, behavior: 'smooth' });
+  window.setTimeout(onComplete, duration * 1000);
+}

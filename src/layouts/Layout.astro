@@ -32,6 +32,15 @@ const ogImage = new URL(assetUrl('/og.svg'), Astro.site).href;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href={fonts} />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ0HE3RV3"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-PJQ0HE3RV3');
+    </script>
     <script is:inline>
       (function () {
         var root = document.documentElement;
@@ -52,6 +61,7 @@ const ogImage = new URL(assetUrl('/og.svg'), Astro.site).href;
     <script>
       import '../scripts/scroll';
       import '../scripts/lang';
+      import '../scripts/analytics';
       import { initSceneParallax, initReveals } from '../scripts/parallax';
       initSceneParallax();
       initReveals();

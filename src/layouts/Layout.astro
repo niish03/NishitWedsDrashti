@@ -39,7 +39,15 @@ const ogImage = new URL(assetUrl('/og.svg'), Astro.site).href;
         window.dataLayer.push(arguments);
       };
       window.gtag('js', new Date());
-      window.gtag('config', 'G-PJQ0HE3RV3');
+      var nameParam = new URLSearchParams(location.search).get('name');
+      var pagePath = location.pathname;
+      if (nameParam) pagePath += '?name=' + encodeURIComponent(nameParam);
+      window.gtag('config', 'G-PJQ0HE3RV3', {
+        page_path: pagePath
+      });
+      window.gtag('set', {
+        page_path: pagePath
+      });
     </script>
     <script is:inline>
       (function () {

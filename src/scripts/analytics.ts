@@ -6,6 +6,8 @@ declare global {
 
 const DEVICE_ID_KEY = 'nd-device-id';
 const PAGE_STARTED_AT = performance.now();
+const TRACE_ID = crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+let traceSequence = 0;
 let activeScreenStartedAt = performance.now();
 let accumulatedActiveScreenMs = 0;
 const sectionIds = [
@@ -27,9 +29,27 @@ const sectionIds = [
 ] as const;
 
 const sectionIndex = new Map(sectionIds.map((id, index) => [id, index]));
+const sectionEventNames: Record<(typeof sectionIds)[number], string> = {
+  'haveli-gate': 'haveli_gate',
+  'date-reveal': 'date_reveal',
+  hero: 'hero',
+  blessings: 'blessings',
+  events: 'events',
+  'ev-mandap': 'mandap',
+  'ev-haldi': 'haldi',
+  'ev-bhojan': 'bhojan',
+  'ev-jaan': 'jaan',
+  'ev-hast': 'hast_melap',
+  couple: 'couple',
+  gallery: 'gallery',
+  rsvp: 'rsvp',
+  countdown: 'countdown',
+  footer: 'footer',
+};
 const sectionElements = sectionIds
   .map((id) => ({ id, element: document.getElementById(id) }))
   .filter((entry): entry is { id: (typeof sectionIds)[number]; element: HTMLElement } => Boolean(entry.element));
+const dateRevealLanded = document.getElementById('date-reveal-landed');
 
 const params = new URLSearchParams(window.location.search);
 const rawLinkName = params.get('name');
@@ -56,9 +76,12 @@ function gtag(eventName: string, parameters: Record<string, unknown>) {
 }
 
 function eventParameters(extra: Record<string, unknown> = {}) {
+  traceSequence += 1;
   return {
     invitation_person: linkName,
     device_id: deviceId,
+    trace_id: TRACE_ID,
+    trace_sequence: traceSequence,
     ...extra,
   };
 }
@@ -67,6 +90,8 @@ gtag('invitation_open', eventParameters({
   page_location: window.location.href,
   page_referrer: document.referrer || '(direct)',
 }));
+
+let gateOpened = false;
 
 let lastSectionId = sectionElements[0]?.id ?? 'haveli-gate';
 let lastSectionIndex = sectionIndex.get(lastSectionId) ?? 0;
@@ -86,7 +111,7 @@ function sendSectionReached(sectionId: string) {
   if (reachedSections.has(sectionId)) return;
   reachedSections.add(sectionId);
   updateLastSection(sectionId);
-  gtag('section_view_started', eventParameters({
+  gtag(`section_${sectionEventNames[sectionId]}_view_started`, eventParameters({
     section_id: sectionId,
     section_index: sectionIndex.get(sectionId) ?? -1,
     reach_ms: Math.round(performance.now() - PAGE_STARTED_AT),
@@ -109,7 +134,7 @@ function stopSection(sectionId: string, sendEvent = true) {
   sectionAccumulatedMs.set(sectionId, accumulated);
 
   if (sendEvent && accumulated >= 250) {
-    gtag('section_view_time', eventParameters({
+    gtag(`section_${sectionEventNames[sectionId]}_view_time`, eventParameters({
       section_id: sectionId,
       section_index: sectionIndex.get(sectionId) ?? -1,
       dwell_ms: Math.round(accumulated),
@@ -159,6 +184,7 @@ const observer = new IntersectionObserver((entries) => {
     const isMeaningfullyVisible = sectionId === 'events'
       ? entry.isIntersecting
       : entry.isIntersecting && entry.intersectionRatio >= 0.25;
+    if ((sectionId === 'hero' || sectionId === 'date-reveal') && !gateOpened) return;
     if (isMeaningfullyVisible) {
       visibleSections.add(sectionId);
       visibleRatios.set(sectionId, entry.intersectionRatio);
@@ -174,6 +200,17 @@ const observer = new IntersectionObserver((entries) => {
 
 for (const { element } of sectionElements) observer.observe(element);
 
+if (dateRevealLanded) {
+  const dateRevealLandedObserver = new IntersectionObserver((entries) => {
+    if (!entries[0]?.isIntersecting || !gateOpened) return;
+    visibleSections.add('date-reveal');
+    visibleRatios.set('date-reveal', 1);
+    sendSectionReached('date-reveal');
+    startSection('date-reveal');
+  }, { threshold: [0.1] });
+  dateRevealLandedObserver.observe(dateRevealLanded);
+}
+
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') {
     accumulatedActiveScreenMs += performance.now() - activeScreenStartedAt;
@@ -185,8 +222,21 @@ document.addEventListener('visibilitychange', () => {
 });
 
 window.addEventListener('haveli:open', () => {
-  stopSection('haveli-gate');
+  gateOpened = true;
+  const gateOpenMs = Math.round(performance.now() - PAGE_STARTED_AT);
+  gtag('gate_opened', eventParameters({
+    gate_open_ms: gateOpenMs,
+  }));
+  gtag('hero_page_landed', eventParameters({
+    hero_landed_ms: gateOpenMs,
+  }));
+  stopSection('haveli-gate', false);
   visibleSections.delete('haveli-gate');
+  visibleRatios.delete('haveli-gate');
+  visibleSections.add('hero');
+  visibleRatios.set('hero', 1);
+  sendSectionReached('hero');
+  startSection('hero');
 });
 
 window.addEventListener('pagehide', () => {

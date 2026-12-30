@@ -6,6 +6,8 @@ declare global {
 
 const DEVICE_ID_KEY = 'nd-device-id';
 const PAGE_STARTED_AT = performance.now();
+let activeScreenStartedAt = performance.now();
+let accumulatedActiveScreenMs = 0;
 const sectionIds = [
   'haveli-gate',
   'date-reveal',
@@ -30,7 +32,8 @@ const sectionElements = sectionIds
   .filter((entry): entry is { id: (typeof sectionIds)[number]; element: HTMLElement } => Boolean(entry.element));
 
 const params = new URLSearchParams(window.location.search);
-const linkName = params.get('name') ?? '(direct)';
+const rawLinkName = params.get('name');
+const linkName = rawLinkName ? rawLinkName : '(direct)';
 let deviceId: string | null = null;
 
 try {
@@ -54,13 +57,16 @@ function gtag(eventName: string, parameters: Record<string, unknown>) {
 
 function eventParameters(extra: Record<string, unknown> = {}) {
   return {
-    link_name: linkName,
+    invitation_person: linkName,
     device_id: deviceId,
     ...extra,
   };
 }
 
-gtag('device_open', eventParameters());
+gtag('invitation_open', eventParameters({
+  page_location: window.location.href,
+  page_referrer: document.referrer || '(direct)',
+}));
 
 let lastSectionId = sectionElements[0]?.id ?? 'haveli-gate';
 let lastSectionIndex = sectionIndex.get(lastSectionId) ?? 0;
@@ -69,6 +75,7 @@ const visibleSections = new Set<string>();
 const activeSections = new Set<string>();
 const sectionStartedAt = new Map<string, number>();
 const sectionAccumulatedMs = new Map<string, number>();
+const visibleRatios = new Map<string, number>();
 
 function updateLastSection(sectionId: string) {
   lastSectionId = sectionId;
@@ -79,7 +86,7 @@ function sendSectionReached(sectionId: string) {
   if (reachedSections.has(sectionId)) return;
   reachedSections.add(sectionId);
   updateLastSection(sectionId);
-  gtag('section_reached', eventParameters({
+  gtag('section_view_started', eventParameters({
     section_id: sectionId,
     section_index: sectionIndex.get(sectionId) ?? -1,
     reach_ms: Math.round(performance.now() - PAGE_STARTED_AT),
@@ -102,7 +109,7 @@ function stopSection(sectionId: string, sendEvent = true) {
   sectionAccumulatedMs.set(sectionId, accumulated);
 
   if (sendEvent && accumulated >= 250) {
-    gtag('section_dwell', eventParameters({
+    gtag('section_view_time', eventParameters({
       section_id: sectionId,
       section_index: sectionIndex.get(sectionId) ?? -1,
       dwell_ms: Math.round(accumulated),
@@ -120,6 +127,32 @@ function startVisibleSections() {
   for (const sectionId of visibleSections) startSection(sectionId);
 }
 
+function getActiveScreenMs() {
+  if (document.visibilityState !== 'visible') return accumulatedActiveScreenMs;
+  return accumulatedActiveScreenMs + performance.now() - activeScreenStartedAt;
+}
+
+function getExitSection() {
+  let exitSectionId = lastSectionId;
+  let exitRatio = -1;
+
+  for (const sectionId of visibleSections) {
+    const ratio = visibleRatios.get(sectionId) ?? 0;
+    if (ratio > exitRatio) {
+      exitSectionId = sectionId;
+      exitRatio = ratio;
+    }
+  }
+
+  return exitSectionId;
+}
+
+function getSectionDwellMs(sectionId: string) {
+  const accumulated = sectionAccumulatedMs.get(sectionId) ?? 0;
+  if (!activeSections.has(sectionId)) return accumulated;
+  return accumulated + performance.now() - (sectionStartedAt.get(sectionId) ?? performance.now());
+}
+
 const observer = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     const sectionId = (entry.target as HTMLElement).id;
@@ -128,10 +161,12 @@ const observer = new IntersectionObserver((entries) => {
       : entry.isIntersecting && entry.intersectionRatio >= 0.25;
     if (isMeaningfullyVisible) {
       visibleSections.add(sectionId);
+      visibleRatios.set(sectionId, entry.intersectionRatio);
       sendSectionReached(sectionId);
       startSection(sectionId);
     } else {
       visibleSections.delete(sectionId);
+      visibleRatios.delete(sectionId);
       stopSection(sectionId);
     }
   }
@@ -140,8 +175,13 @@ const observer = new IntersectionObserver((entries) => {
 for (const { element } of sectionElements) observer.observe(element);
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') stopAllSections();
-  else startVisibleSections();
+  if (document.visibilityState === 'hidden') {
+    accumulatedActiveScreenMs += performance.now() - activeScreenStartedAt;
+    stopAllSections();
+  } else {
+    activeScreenStartedAt = performance.now();
+    startVisibleSections();
+  }
 });
 
 window.addEventListener('haveli:open', () => {
@@ -150,10 +190,16 @@ window.addEventListener('haveli:open', () => {
 });
 
 window.addEventListener('pagehide', () => {
+  const exitSectionId = getExitSection();
+  const exitSectionDwellMs = getSectionDwellMs(exitSectionId);
+  const screenTimeMs = getActiveScreenMs();
   stopAllSections();
-  gtag('visitor_dropoff', eventParameters({
-    last_section_id: lastSectionId,
-    last_section_index: lastSectionIndex,
-    time_on_page_ms: Math.round(performance.now() - PAGE_STARTED_AT),
+  gtag('invitation_exit', eventParameters({
+    exit_section_id: exitSectionId,
+    exit_section_index: sectionIndex.get(exitSectionId) ?? -1,
+    exit_section_dwell_ms: Math.round(exitSectionDwellMs),
+    screen_time_ms: Math.round(screenTimeMs),
+    elapsed_time_ms: Math.round(performance.now() - PAGE_STARTED_AT),
+    exit_reason: 'pagehide',
   }));
 });
